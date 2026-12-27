@@ -18,11 +18,16 @@ A winter game for children learning to read in Ukrainian. Roll snowballs, build 
 - **Travel to a new world.** Every name creates its own landscape, always the same one.
 - **Look for discoveries.** There are 34 in the game.
 
+## Good night
+
+The game has an end. When the daily play time is up (15 minutes by default), Dino and the snowmen sing a lullaby, say goodbye and sleep until tomorrow.
+
 ## For grown-ups
 
 Hold the «Для дорослих» (For grown-ups) button for two seconds. There you can:
 
 - choose a level: first syllables, all syllables, or syllables and words;
+- limit play time per day, add another 10 minutes, or say good night right away;
 - choose how often Dino sets an exercise: every time, now and then, or rarely;
 - turn the exercises off, so the child can just play;
 - see which syllables and words the child knows and which they still mix up;
