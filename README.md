@@ -49,6 +49,11 @@ python3 -m http.server 8000
 | `sw.js` | Робота без інтернету |
 | `manifest.webmanifest`, `icon-*.png` | Назва та піктограми для встановлення |
 
+## Учасники
+
+- [saratstad](https://github.com/saratstad) – автор
+- [xdereskx](https://github.com/xdereskx) – учасник проєкту
+
 ## Ліцензія
 
 © 2026 [saratstad](https://github.com/saratstad). Гру поширюють за ліцензією [Creative Commons Із зазначенням авторства 4.0 Міжнародна (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.uk).

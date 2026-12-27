@@ -49,6 +49,11 @@ Then open http://localhost:8000.
 | `sw.js` | Offline support |
 | `manifest.webmanifest`, `icon-*.png` | Name and icons for installing |
 
+## Contributors
+
+- [saratstad](https://github.com/saratstad) – author
+- [xdereskx](https://github.com/xdereskx) – contributor
+
 ## License
 
 © 2026 [saratstad](https://github.com/saratstad). Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
