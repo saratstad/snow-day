@@ -23,9 +23,12 @@ A winter game for children learning to read in Ukrainian. Roll snowballs, build 
 Hold the «Для дорослих» (For grown-ups) button for two seconds. There you can:
 
 - choose a level: first syllables, all syllables, or syllables and words;
+- choose how often Dino sets an exercise: every time, now and then, or rarely;
 - turn the exercises off, so the child can just play;
 - see which syllables and words the child knows and which they still mix up;
 - erase the progress and start learning again.
+
+A syllable counts as learned once the child gets it right on the first try on three different days.
 
 The game has no ads, no sign-up and no data collection. Progress is stored only in the browser on your device.
 
