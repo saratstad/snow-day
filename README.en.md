@@ -6,7 +6,7 @@ A winter game for children learning to read in Ukrainian. Roll snowballs, build 
 
 **[Play](https://saratstad.github.io/snow-day/)**
 
-![A snowy village, the game menu and Dino the dinosaur asking for the syllable "МА"](docs/screenshot.png)
+![Snowy mountains, the game menu and Dino the dinosaur asking for the syllable "МУ"](docs/screenshot.png)
 
 ## How to play
 
