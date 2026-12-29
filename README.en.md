@@ -16,7 +16,20 @@ A winter game for children learning to read in Ukrainian. Roll snowballs, build 
 - **Write your own.** Tap a blank snowball and choose a letter.
 - **Change the weather.** There is snow, blizzard, rain, frost and sun. Snowmen melt in the rain, and frost turns everything wet to ice.
 - **Travel to a new world.** Every name creates its own landscape, always the same one.
-- **Look for discoveries.** There are 34 in the game.
+- **Look for discoveries.** There are 42 in the game.
+
+## Fishing
+
+![A crocodile fishing from a pier while fish carrying syllables swim below](docs/fishing.png)
+
+Tap «Риболовля» (Fishing) in the menu. Dino asks for a syllable or a word, and Croc casts the line.
+
+- **Catch a syllable.** Listen and tap the fish that carries it. Any other fish slips off the hook, and Dino says what was on it.
+- **Build a syllable or a word.** Catch the letters and pieces in order, left to right.
+- **Fill the bucket.** After five catches a chest comes up. Read a word to open it. The chests hold six treasures for the pier.
+- **Watch the weather.** It changes every four catches. In frost the lake freezes: tap the ice to make a hole.
+
+The syllables, the voice and the progress are shared with the snow field.
 
 ## Good night
 
@@ -31,9 +44,12 @@ Hold the «Для дорослих» (For grown-ups) button for two seconds. The
 - choose how often Dino sets an exercise: every time, now and then, or rarely;
 - turn the exercises off, so the child can just play;
 - see which syllables and words the child knows and which they still mix up;
+- download a reading report (PDF) or all records (CSV);
 - erase the progress and start learning again.
 
 A syllable counts as learned once the child gets it right on the first try on three different days.
+
+The report shows the reading stage, progress by day, known and new syllables, common mix-ups and what to practise next. It describes results in the game and is not a professional assessment. The file is made on the device and is not sent anywhere. The daily history starts with this version.
 
 The game has no ads, no sign-up and no data collection. Progress is stored only in the browser on your device.
 
