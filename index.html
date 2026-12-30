@@ -50,7 +50,9 @@ form button{background:var(--carrot);color:#2a1200}
 ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 li{padding:10px 14px;border-radius:12px;background:#163c52;color:#bcd8e6;font-size:16px}
 li b{display:block;font-weight:600;font-size:17px}li.got{background:#eaf6fc;color:#2a5068}li.got b{color:#143c52}
-#nightdoor{display:none;position:fixed;z-index:4;right:16px;bottom:16px;background:#1d4a63cc}.bye #nightdoor{display:flex}.bye main{visibility:hidden}.lake #world,.lake #fresh,.lake #go{display:none}#files{margin:14px 0 0}
+#nightdoor{display:none;position:fixed;z-index:4;right:16px;bottom:16px;background:#1d4a63cc}.bye #nightdoor{display:flex}.bye main{visibility:hidden}.lake #world,.lake #fresh,.lake #go,#hut,.home #wx,.home #sky,.home #hut{display:none}.lake #hut{display:flex}.home #hut{display:none}
+/* on the lake and in the house the canvas paints the whole screen, so an open menu lies over it; taps still go through the canvas */
+.lake main:not(.min),.home main{z-index:4;pointer-events:none}#files{margin:14px 0 0}
 #abcs{position:fixed;z-index:6;top:12px;right:12px;width:min(560px,calc(100vw - 24px));padding:12px;background:var(--panel);border-radius:22px;box-shadow:0 12px 0 #0b283a55;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
 #abcs[hidden]{display:none}#abcs button{height:46px;padding:0;justify-content:center;border-radius:14px;background:#eaf6fc;color:#1c5a94;font:800 25px/1 Nunito,system-ui,sans-serif}#abcs .v{color:#c8371f}#abcs button:last-child{border:3px dashed #7fb0c8;background:none}
 </style></head><body>
@@ -65,6 +67,7 @@ li b{display:block;font-weight:600;font-size:17px}li.got{background:#eaf6fc;colo
 <button data-w="sun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg>Сонце</button>
 </div>
 <button id="place"><span>Риболовля</span></button>
+<button id="hut"><span>Хата Крокодила</span></button>
 <div class="row"><button id="sky">Час <b></b></button><button id="music">Музика <b></b></button></div>
 <button id="world">Новий світ <b></b></button>
 <button id="book">Відкриття <b></b></button>
@@ -398,7 +401,7 @@ let set={w:'snow',sky:2,sound:0,music:1,tasks:1,often:1,limit:15,abc:1,world:'',
 let last=0,time=0,gust=0,built=0,ice=1,wetMenu=0,age=0,phase=80,skyT=100,nextCrit=14,ufo=null,star=null,nextStar=12,rainbow=0,dance=0,wink=0,visit=0,lights=true,flash=0,orb={x:0,y:0,r:1},house=null,beam=null,pond={a:0,b:0,y:0},lost=[],found={},wk={},R0=null;
 
 /* ---------- discoveries ---------- */
-const FIND=[['first','Перший друг','Постав одну на одну три кулі.'],['trio','Хор','Двоє вже компанія. А троє – хор.'],['umb','Сухий-сухісінький','Під дощем торкнись сніговика.'],['melt','Лише капелюх','А якщо під дощем ніхто не допоможе?'],['back','Знову тут','Нехай на самотній капелюх піде сніг.'],['ice','Крижана скульптура','Намочи його, а тоді зміни погоду на мороз.'],['hatch','На волю','Торкайся скульптури, доки не трісне.'],['skate','Фігурист','Постав сніговика на замерзлий ставок.'],['swim','Рятувальний круг','Той самий ставок, але тепліший день.'],['bunny','Сніговий зайчик','Склади три зовсім маленькі кулі.'],['hand','Догори дриґом','Найменша внизу, найбільша вгорі.'],['king','Крижаний король','Збудуй його із замерзлою кулею.'],['icicle','Музика бурульок','Проведи пальцем по тому, що звисає з меню.'],['orb','Давній друг у небі','Там угорі хтось боїться лоскоту.'],['home','Хтось удома','Постукай в будинок.'],['star','Загадай бажання','Ясної ночі дивися в небо. І не барися.'],['bow','Після дощу','Сонце одразу після дощу.'],['aur','Північне сяйво','Мороз уночі.'],['bury','Замело','Довго-довго не чіпай снігу.'],['lost','Загублені речі','Копай до землі. Там сховано три речі.'],['hare','Заєць','Приходить, коли тихо падає сніг.'],['peng','Пінгвін','Любить міцний мороз.'],['frog','Жаба','Любить дощовий день.'],['ufo','Що злетіло вгору','Закинь кулю аж за край неба.'],['hit','Просто в ціль','Кинь сніжку в сніговика.'],['syl','Дві половинки','Підкоти голосну справа до приголосної.'],['word','Щось виросло','Склади слово, яке просить Діно.'],['words','Цілий сад','Вирости усі десять коротких слів.'],['row','Довгий ряд','Склади поруч чотири кулі.'],['own','Моє слово','Вибери літери, склади ряд і прочитай його.'],['grand','Великий урожай','Вирости слово з чотирьох або більше літер. Їх десять.'],['dino','Помічник Діно','Виконай десять завдань.'],['moon','Маленький крок','Вируш у світ, що зветься «місяць».'],['candy','Ласунчик','Вируш у світ, що зветься «цукерка».'],['fish','Перший улов','Злови рибку, яку просить Діно.'],['hole','Ополонка','Злови рибку в замерзлому озері.'],['lamp','Нічна риболовля','Злови рибку, коли на озері ніч.'],['gold','Золота рибка','Лови далі. Вона припливає рідко.'],['chest','Скриня з дна','Наповни відро рибками.'],['boot','Оце так риба!','Закинь вудку туди, де нікого немає.'],['duck','Качка','Плаває озером, доки немає криги. Торкнись її.'],['pier','Справжня пристань','Знайди всі шість скарбів.']];
+const FIND=[['first','Перший друг','Постав одну на одну три кулі.'],['trio','Хор','Двоє вже компанія. А троє – хор.'],['umb','Сухий-сухісінький','Під дощем торкнись сніговика.'],['melt','Лише капелюх','А якщо під дощем ніхто не допоможе?'],['back','Знову тут','Нехай на самотній капелюх піде сніг.'],['ice','Крижана скульптура','Намочи його, а тоді зміни погоду на мороз.'],['hatch','На волю','Торкайся скульптури, доки не трісне.'],['skate','Фігурист','Постав сніговика на замерзлий ставок.'],['swim','Рятувальний круг','Той самий ставок, але тепліший день.'],['bunny','Сніговий зайчик','Склади три зовсім маленькі кулі.'],['hand','Догори дриґом','Найменша внизу, найбільша вгорі.'],['king','Крижаний король','Збудуй його із замерзлою кулею.'],['icicle','Музика бурульок','Проведи пальцем по тому, що звисає з меню.'],['orb','Давній друг у небі','Там угорі хтось боїться лоскоту.'],['home','Хтось удома','Постукай в будинок.'],['star','Загадай бажання','Ясної ночі дивися в небо. І не барися.'],['bow','Після дощу','Сонце одразу після дощу.'],['aur','Північне сяйво','Мороз уночі.'],['bury','Замело','Довго-довго не чіпай снігу.'],['lost','Загублені речі','Копай до землі. Там сховано три речі.'],['hare','Заєць','Приходить, коли тихо падає сніг.'],['peng','Пінгвін','Любить міцний мороз.'],['frog','Жаба','Любить дощовий день.'],['ufo','Що злетіло вгору','Закинь кулю аж за край неба.'],['hit','Просто в ціль','Кинь сніжку в сніговика.'],['syl','Дві половинки','Підкоти голосну справа до приголосної.'],['word','Щось виросло','Склади слово, яке просить Діно.'],['words','Цілий сад','Вирости усі десять коротких слів.'],['row','Довгий ряд','Склади поруч чотири кулі.'],['own','Моє слово','Вибери літери, склади ряд і прочитай його.'],['grand','Великий урожай','Вирости слово з чотирьох або більше літер. Їх десять.'],['dino','Помічник Діно','Виконай десять завдань.'],['moon','Маленький крок','Вируш у світ, що зветься «місяць».'],['candy','Ласунчик','Вируш у світ, що зветься «цукерка».'],['fish','Перший улов','Злови рибку, яку просить Діно.'],['hole','Ополонка','Злови рибку в замерзлому озері.'],['lamp','Нічна риболовля','Злови рибку, коли на озері ніч.'],['gold','Золота рибка','Лови далі. Вона припливає рідко.'],['chest','Скриня з дна','Наповни відро рибками.'],['boot','Оце так риба!','Закинь вудку туди, де нікого немає.'],['duck','Качка','Плаває озером, доки немає криги. Торкнись її.'],['pier','Справжня пристань','Знайди всі шість скарбів.'],['hut','У гостях','Зайди до хати Крокодила.'],['trade','Перша обнова','Обміняй літери на річ для хати.'],['cosy','Затишна хата','Здобудь для хати вісім речей.'],['full','Повна хата','Здобудь усі сімнадцять речей.']];
 function find(id){if(found[id])return;found[id]=1;const f=FIND.find(f=>f[0]===id);msg('Відкриття: '+f[1]+'!',6);[659,784,988,1319].forEach((q,i)=>tone(q,.25+i*.08,.45,.08));labels();save()}
 function album(){$('list').innerHTML=FIND.map(f=>`<li class="${found[f[0]]?'got':''}"><b>${found[f[0]]?f[1]:'Ще не знайдено'}</b>${f[2]}</li>`).join('');$('wl').textContent=Object.keys(words).join(' ');$('ml').textContent=Object.keys(mine).join(' ');$('ah').textContent=`Відкрито ${Object.keys(found).length} з ${FIND.length}`}
 let hold=0;function msg(t,s=0){if(!s&&hold>time)return;if(s)hold=time+s;$('msg').textContent=t}
@@ -564,7 +567,7 @@ function visitors(dt){
 /* ---------- physics ---------- */
 function step(dt){
  time+=dt;const w=set.w,wt={snow:14*Math.sin(time*.13)*2,blizzard:330,rain:-60,freeze:8,sun:0}[w]*(calm?.4:1);gust+=(wt*(1+.35*Math.sin(time*.7))-gust)*dt;
- clock(dt);night(dt);if(atLake()){lakeStep(dt);return}if(!ex&&!bye)climate(dt);visitors(dt);
+ clock(dt);night(dt);if(atLake()){lakeStep(dt);return}if(atHome()){homeStep(dt);return}if(!ex&&!bye)climate(dt);visitors(dt);
  const want=Math.round({snow:170,blizzard:380,rain:190,freeze:26,sun:0}[w]*clamp(W*H/7e5,.5,1.6)*(calm?.5:1)),rain=w==='rain';
  while(flakes.length<want)flakes.push({x:rnd(0,W),y:rnd(-H,H*.7),v:rnd(45,115),r:rnd(1.2,3.6),p:rnd(0,TAU),d:rain});
  if(flakes.length>want)flakes.splice(0,Math.ceil((flakes.length-want)*Math.min(1,dt*3)));
@@ -771,7 +774,7 @@ function gate(why,icon,give,o={}){tray();if(!set.tasks){give('');return}
  /* a sleeping snowman always asks: the syllable becomes his name */
  if(!ex&&why!=='wake'&&why!=='chest'&&set.often&&school.left>0){school.left--;give('');save();return}
 if(ex){if(ex.won)return;ex.why=why;ex.icon=icon;ex.give=give;prompt();return}
- school.n++;const mute=!canHear();let kind=o.kind||(why==='wake'||why==='dress'||why==='umb'?(school.n%3===0&&!mute?'build':'find'):mute?'pic':['find','build','pic'][school.n%3]);
+ if(set.place!=='snow')foldMenu();school.n++;const mute=!canHear();let kind=o.kind||(why==='wake'||why==='dress'||why==='umb'?(school.n%3===0&&!mute?'build':'find'):mute?'pic':['find','build','pic'][school.n%3]);
  /* a question left with the cross comes back: closing is not a way to a different one */
  const back=owed&&(!o.kind||o.kind===owed.kind)&&!(mute&&owed.kind!=='pic')?owed:null;if(back)kind=back.kind;
  let s=back?back.s:o.s;const A=school.again;if(!back&&A){if(!PIC[A]){if(order().includes(A)&&!mute&&!(o.kind||'').includes('pic')){if(kind==='pic')kind='find';s=A}}else if(why!=='wake'&&wordsNow().includes(A)){kind='pic';s=A}}
@@ -845,7 +848,7 @@ function drawEx(){const e=ex;if(!e)return;const b=box(),s=b.s,k=calm?1:clamp((ti
  if(e.model&&e.kind!=='pic'){c.fillStyle='#1d4a63f2';c.beginPath();c.roundRect(b.x+12*s,b.y+26*s,b.w-24*s,b.h-40*s,18*s);c.fill();txt(e.s,b.cx,b.y+b.h/2+6*s,130*s,(time-e.model)/.6,18)}
  c.restore()}
 /* Dino in the corner keeps the current request: a syllable to hear, a picture to spell, or two more balls to stack */
-function hud(){if(!set.abc||ex||!plan&&!atLake()||!$('abcs').hidden)return null;const p=panel.getBoundingClientRect(),wide=W-p.right>210,s=clamp(Math.min(W,H)/900,.62,.95);return{s,x:W-62*s-8,y:wide?116*s+8:Math.min(p.bottom+122*s+10,H*.72)}}
+function hud(){if(!set.abc||ex||atHome()||!plan&&!atLake()||!$('abcs').hidden)return null;const p=panel.getBoundingClientRect(),wide=W-p.right>210,s=clamp(Math.min(W,H)/900,.62,.95);return{s,x:W-62*s-8,y:wide?116*s+8:Math.min(p.bottom+122*s+10,H*.72)}}
 function drawHud(){const h=hud();if(!h)return;const{x,y,s}=h,T=atLake()?L.task:plan,t=T?.s||T?.t||'',w=PIC[t],bx=x-104*s;c.save();c.translate(x,0);c.scale(-1,1);dino(0,y,.72*s,talking>time);c.restore();if(!t||T.won)return;
  c.fillStyle='#fff';c.beginPath();const show=!T.done&&!w&&(!atLake()&&(know(t)<1||T.bad>1)||!canHear()),bw=(show?150:84)*s;c.roundRect(bx-bw+26*s,y-104*s,bw,76*s,24*s);c.fill();tri([[bx+22*s,y-82*s],[bx+42*s,y-76*s],[bx+22*s,y-58*s]],'#fff');const mx=bx-bw/2+26*s,my=y-66*s;
  if(T.done)icon('snowman',mx,my,2.7*s);else if(w){c.save();c.translate(mx,my+30*s);const u=.56*s*(PS[t]||.95);c.scale(u,u);PIC[t]();c.restore()}else if(show){txt(t,mx-24*s,my,48*s);speaker(mx+42*s,my,22*s)}else speaker(mx,my,27*s)}
@@ -929,7 +932,7 @@ const hitGrown=(x,y)=>grown.find(g=>g.t>=GROW&&Math.abs(x-g.u*W)<48*picS()&&y<to
    A second place to play, with the same teaching as the snow field: the same syllables in the same order, the same voice, one shared record (school).
    Dino asks, Croc fishes. Every fish carries a syllable or a letter, and only the right one stays on the hook. The first answer to a question counts.
    find: catch the syllable you hear. build: catch two letters, left to right. word: spell the picture from its pieces.
-   Five catches fill the bucket, and a chest comes up that opens with a word to read. The weather turns every four catches; in frost the lake freezes and needs a hole.
+   Five catches fill the bucket (it keeps their letters for Croc's house), and a chest comes up that opens with a word to read. The weather turns every four catches; in frost the lake freezes and needs a hole.
    Each place keeps its own weather (swap), so no snowman melts while nobody is looking. With exercises off, any fish may be caught and is only read aloud. */
 const atLake=()=>set.place==='lake',FULL=5,GEMS=['капітанський кашкет','ліхтар','прапорець','якір','парасоля','морська зірка'];
 const LTIP={snow:'Тихо падає сніг. Рибки підпливли ближче.',blizzard:'Завія! На озері хвилі.',rain:'Дощ стукає по воді.',freeze:'Озеро замерзає. Постукай по кризі, щоб зробити ополонку.',sun:'Сонце! Крига тане.'};
@@ -942,16 +945,16 @@ const wave=x=>calm||iced()?0:Math.sin(x*.02+time*1.6)*{snow:2,blizzard:8,rain:3,
 const shutIn=()=>iced()&&L.hole<3;
 
 /* going there and back */
-function dress(){const l=atLake();document.body.classList.toggle('lake',l);panel.classList.toggle('min',l||wasMin);$('hide').textContent=panel.classList.contains('min')?'Меню':'Сховати'}
+function dress(){const l=set.place!=='snow';document.body.classList.toggle('lake',l);document.body.classList.toggle('home',atHome());panel.classList.toggle('min',l||wasMin);$('hide').textContent=panel.classList.contains('min')?'Меню':'Сховати'}
 function goTo(p){if(set.place===p)return;tray();ex=null;owed=null;hush();talks=[];floats=[];fly=[];bits=[];clods=[];flakes=[];crit=null;if(ufo?.b)ufo.b.up=false;ufo=null;for(const q of held.values()){if(q.b)q.b.held=false;q.b=null}
- const o=swap;swap={w:set.w,ice};set.w=o.w;ice=o.ice;if(p==='lake')wasMin=panel.classList.contains('min');set.place=p;L=newLake();hold=0;dress();layout();labels();if(p==='lake')msg('Крокодил уже на пристані. Послухай Діно й торкнись рибки.',5);else say();save()}
+ const was=set.place;if(was==='snow'||p==='snow'){const o=swap;swap={w:set.w,ice};set.w=o.w;ice=o.ice}if(was==='snow')wasMin=panel.classList.contains('min');set.place=p;L=newLake();Rm=newRoom();hold=0;dress();layout();labels();if(p==='home'){enterHome();return}if(p==='lake')msg('Крокодил уже на пристані. Послухай Діно й торкнись рибки.',5);else say();save()}
 
 /* what Dino asks for */
 function fishTask(){const M=L;M.n++;M.busy=0;
  if(!set.tasks){M.task={kind:'free',s:'',got:[]};shoal(shuffle([...order()]).slice(0,4));msg('Торкнись будь-якої рибки.',4);return}
  const A=school.again,words_=wordsNow().filter(w=>w!==M.last&&units(w).every(u=>u.length<2||know(u)>0||school.lvl>2));
  let s=A&&!PIC[A]&&order().includes(A)?A:'',kind=!s&&M.n%4===0&&words_.length?'word':'';
- if(kind)s=pick(words_);else{s||=pickSyl([M.last,school.lastS]);school.lastS=s;kind=M.n%2===0&&know(s)>0?'build':'find'}
+ if(kind)s=pick(words_);else{const miss=lacks(wish(),1);s||=miss.length&&Math.random()<.6&&pickSyl([M.last,school.lastS],q=>active().includes(q)&&miss.some(z=>q.includes(z)))||pickSyl([M.last,school.lastS]);school.lastS=s;kind=M.n%2===0&&know(s)>0?'build':'find'}
  M.last=s;const T=M.task={kind,s,U:kind==='word'?units(s):kind==='build'?[...s]:[s],got:[],miss:0,bad:0,scored:0,slip:'',model:0};
  shoal(shuffle(kind==='find'?[s,...foils(s)]:kind==='build'?bricks(s):[...T.U,...wordFoils(T.U)]));askFish()}
 function wordFoils(U){const p=pick(U.filter(u=>u.length>1)),one=U.find(u=>u.length<2),out=[p[0]+other(p[1])];if(one&&know(p)>1)out.push(pick([...'КМСЛНТ'].filter(q=>!U.includes(q))));return out.filter(q=>!U.includes(q))}
@@ -979,7 +982,7 @@ function bite(f){const T=L.task;if(!T||!L.fish.includes(f)){L.busy=0;return}tone
  if(T.kind==='find'?f.t!==T.s:T.kind==='word'&&f.t!==T.U[T.got.length]){f.still=0;f.shy=time;puff(f.x,f.y,8,'#d9f2fb');run([restHook()],null);slipped(f.t);return}
  f.st='hook';if(T.kind==='find'&&lk.total-lk.gold>=9){f.gold=1;lk.gold=lk.total+1}reel(()=>landed(f))}
 function landed(f){const T=L.task,M=L;if(!T)return;run([restHook()],null);
- if(T.kind==='free'){recite([f.t]);inBucket(f,()=>{M.fish.forEach(q=>q.st==='swim'&&leave(q));filled(M).then(()=>{if(L===M){M.task=null;M.busy=0;M.wait=.5}})});return}
+ if(T.kind==='free'){recite([f.t]);inBucket(f,()=>{M.fish.forEach(q=>q.st==='swim'&&leave(q));filled(M,f.t).then(()=>{if(L===M){M.task=null;M.busy=0;M.wait=.5}})});return}
  if(T.kind==='find'){inBucket(f);won();return}
  const k=T.got.length,p=slot(k);T.got.push(f);toss(f,p.x,p.y,p.r,()=>{f.st='slot';f.slot=k;tone(k?523:392,0,.25,.08);
   if(T.got.length<T.U.length){M.busy=0;return}
@@ -995,20 +998,21 @@ async function won(){const M=L,T=M.task;T.won=time;M.busy=1;if(!T.scored){T.scor
  M.happy=time+2;M.hop=1;chime(1);find('fish');if(iced())find('hole');if(set.sky===3)find('lamp');if(M.fish.some(f=>f.gold))find('gold');
  for(const f of M.fish)if(f.st==='swim')leave(f);const P=pier();if(T.kind!=='find'){const p=slot(0),q=slot(T.U.length-1);float(T.kind==='word'?syll(T.s).join('-'):T.s,(p.x+q.x)/2,p.y-p.r-10,3)}
  await Promise.race([Promise.all([recite(T.kind==='find'?[pick(PRAISE),T.s]:[T.s,pick(PRAISE)]),nap(1100)]),nap(3800)]);if(L!==M)return;
- T.got.forEach(f=>inBucket(f));if(T.got.length)await nap(750);if(L!==M)return;await filled(M);if(L!==M)return;
+ T.got.forEach(f=>inBucket(f));if(T.got.length)await nap(750);if(L!==M)return;await filled(M,T.s);if(L!==M)return;
  M.task=null;M.busy=0;M.wait=.5;save()}
 /* after each catch: the bucket, the chest, the weather */
-async function filled(M){lk.total++;lk.since++;lk.bucket++;
+async function filled(M,t){stow(t);lk.total++;lk.since++;lk.bucket++;
  if(lk.bucket>=FULL){msg('Відро повне! Рибки пливуть додому.',5);await nap(700);if(L!==M)return;const P=pier();lk.bucket=0;lk.box=1;for(let i=0;i<FULL;i++){const f={t:'',r:15*P.s,x:P.bx,y:P.y-44*P.s,hx:0,hy:0,ph:i,dir:1,col:FISHC[i],fin:i%3,st:'air'};M.fish.push(f);const x=P.w+(70+i*46)*P.s,y=P.y+(iced()?-6:40)*P.s;toss(f,x,y,20*P.s,()=>{puff(x,P.y,8,'#bfe0f0');f.st='leave';f.y=P.y+50*P.s})}
   slide(5);await nap(1500);if(L!==M)return;save();openBox();return}
  if(lk.since>=4&&!day.warned){lk.since=0;lk.turns++;if(lk.turns%2===0)set.sky=(set.sky+1)%4;weather(pick(LNEXT[set.w]))}save()}
-function openBox(){if(!lk.box||ex)return;gate('chest','chest',()=>{const P=pier();lk.box=0;lk.gems++;puff(P.chest,P.y-20*P.s,30,'#ffe06a');chime();find('chest');const g=GEMS[lk.gems-1];if(lk.gems===GEMS.length)find('pier');msg(g?`У скрині ${g}! Тепер це на пристані.`:'У скрині золоті монети!',6);L.happy=time+2;save()},{kind:'pic'})}
+function openBox(){if(!lk.box||ex)return;gate('chest','chest',()=>{const P=pier();lk.box=0;lk.gems++;puff(P.chest,P.y-20*P.s,30,'#ffe06a');chime();find('chest');const g=GEMS[lk.gems-1],m=lacks(wish(),1);stow(m);if(lk.gems===GEMS.length)find('pier');msg(`У скрині ${[g,m.length?'літери '+m.join(', '):''].filter(Boolean).join(' і ')||'золоті монети'}! Неси відро до хати.`,7);L.happy=time+2;save()},{kind:'pic'})}
 /* a cast where nobody swims: mostly bubbles, sometimes a surprise */
 function castEmpty(x,y){if(shutIn()||time<L.junkT){puff(x,y,4,'#d9f2fb');tone(500,0,.12,.03,700);return}
  const M=L,P=pier();M.junkT=time+14;M.busy=1;run([[P.tip.x,P.y+10],[x,y]],()=>{const k=found.boot?pick([-1,0,1,4]):1;M.hook.junk=k;reel(()=>{if(k<0)msg('Це просто водорості.',4);else{msg(`Оце так риба! ${THINGS[k][0][0].toUpperCase()+THINGS[k][0].slice(1)}.`,5);if(k===1)find('boot')}tone(392,0,.2,.08,523);setTimeout(()=>{if(L===M&&M.hook.junk===k){puff(M.hook.x,M.hook.y+16,10);M.hook.junk=null;M.busy=0;run([restHook()],null)}},1300)})})}
 
 function lakeTap(x,y){const M=L,P=pier(),h=hud();if(h&&x>h.x-150*h.s&&y>h.y-115*h.s&&y<h.y+8*h.s){if(!M.busy)askFish();return}
  if(star&&Math.hypot(x-star.x,y-star.y)<60||crit&&Math.hypot(x-crit.x,y-crit.y+16)<44){poke(x,y);return}
+ const hb=hutBtn();if(M.walk)return;if(hb&&Math.hypot(x-hb.x,y-hb.y)<hb.r+8||Math.abs(x-P.bx)<27*P.s&&y>P.y-62*P.s&&y<P.y-8*P.s){carry();return}
  if(shutIn()&&Math.abs(y-P.y)<46&&Math.abs(x-P.tip.x)<90){M.hole++;const q=M.hole;puff(P.tip.x,P.y,10,'#e6f7ff');if(q<3)tone([900,1200][q-1],0,.25,.1);else{shatter(P.tip.x,P.y,34);tone(300,0,.2,.12,90);msg('Ополонка готова! Лови рибку.',4);if(!M.busy)run([restHook()],null)}return}
  if(lk.box&&!M.busy&&Math.hypot(x-P.chest,y-P.y+14*P.s)<54*P.s){openBox();return}
  if(x<P.w+44*P.s&&y>P.y-140*P.s&&y<P.y){M.hop=1;M.happy=time+1;tone(220,0,.15,.12,330);tone(330,.12,.2,.1,247);return}
@@ -1034,6 +1038,8 @@ function lakeStep(dt){const w=set.w,P=pier(),M=L;ice=clamp(ice+dt*{snow:0,blizza
   else if(f.st==='slot'&&M.task){const p=slot(f.slot);f.x=p.x;f.y=p.y;f.r=p.r}
   else if(f.st==='air'){f.k=Math.min(1,f.k+dt*1.7);const k=f.k,[x,y,r]=f.to;f.x=f.fx+(x-f.fx)*k;f.y=f.fy+(y-f.fy)*k-Math.sin(k*Math.PI)*70*P.s;f.r=f.fr+(r-f.fr)*k;f.dir=x>f.fx?1:-1;if(k===1){const t=f.then;f.then=null;t?.()}}}
  if(ex)M.hadEx=1;else if(M.hadEx){M.hadEx=0;if(M.task&&!M.busy)setTimeout(()=>{if(L===M&&!ex&&!M.busy&&talking<time)askFish()},900)}
+ if(M.want&&!M.busy&&!ex&&!M.hook.path.length){M.want=0;M.busy=1;M.walk=.001;hush();for(const f of M.fish)if(f.st==='swim')leave(f);M.task=null;msg('Крокодил несе відро до хати.',4)}
+ if(M.walk&&(M.walk+=dt)>1.500){goTo('home');return}
  if(!M.task&&!M.busy&&!ex&&(M.wait-=dt)<0)fishTask();
  noise(0);playMusic()}
 
@@ -1080,16 +1086,144 @@ function drawLake(){const P=pier(),s=P.s,y0=P.y,fz=iced(),N=set.sky===3,[a,b]=WA
  if(g>3){const x=P.w*.72,y=y0+22*s;c.strokeStyle='#33505f';c.lineWidth=5*s;c.beginPath();c.arc(x,y,5*s,0,TAU);c.moveTo(x,y+5*s);c.lineTo(x,y+36*s);c.moveTo(x-10*s,y+13*s);c.lineTo(x+10*s,y+13*s);c.stroke();c.beginPath();c.arc(x,y+20*s,16*s,.25,Math.PI-.25);c.stroke()}
  if(g>4){const x=P.x-34*s;c.strokeStyle='#4a3527';c.lineWidth=5*s;c.beginPath();c.moveTo(x,y0);c.lineTo(x,y0-168*s);c.stroke();for(let i=0;i<4;i++){c.fillStyle=i%2?'#fff':'#e4574a';c.beginPath();c.moveTo(x,y0-184*s);c.quadraticCurveTo(x+(i-2)*34*s,y0-178*s,x+(i-2)*36*s,y0-146*s);c.lineTo(x+(i-1)*36*s,y0-146*s);c.quadraticCurveTo(x+(i-1)*34*s,y0-178*s,x,y0-184*s);c.fill()}}
  if(g>5){c.fillStyle='#ff9d3c';c.beginPath();const x=P.w*.4,y=y0+8*s;for(let i=0;i<10;i++){const r=(i%2?5:12)*s,t=i*TAU/10-Math.PI/2;c.lineTo(x+Math.cos(t)*r,y+Math.sin(t)*r)}c.fill()}
- c.restore();croc({...P,y:y0-14*s});
- {const x=P.bx,y=y0-15*s;for(let i=0;i<Math.min(lk.bucket,FULL);i++){const u=(i-(Math.min(lk.bucket,FULL)-1)/2)*8*s;c.save();c.translate(x+u,y-30*s);c.rotate(u*.02/s);c.fillStyle=FISHC[i];c.beginPath();c.moveTo(0,4*s);c.lineTo(-7*s,-16*s);c.quadraticCurveTo(0,-9*s,7*s,-16*s);c.fill();c.restore()}
+ c.restore();if(M.walk)crocUp(P.x-(P.x+110*s)*M.walk/1.500,y0-14*s,s,{walk:1,bucket:1,dir:-1});else croc({...P,y:y0-14*s});
+ if(!M.walk){const x=P.bx,y=y0-15*s;for(let i=0;i<Math.min(lk.bucket,FULL);i++){const u=(i-(Math.min(lk.bucket,FULL)-1)/2)*8*s;c.save();c.translate(x+u,y-30*s);c.rotate(u*.02/s);c.fillStyle=FISHC[i];c.beginPath();c.moveTo(0,4*s);c.lineTo(-7*s,-16*s);c.quadraticCurveTo(0,-9*s,7*s,-16*s);c.fill();c.restore()}
   c.fillStyle='#8ea3ad';c.beginPath();c.moveTo(x-23*s,y-34*s);c.lineTo(x+23*s,y-34*s);c.lineTo(x+17*s,y);c.lineTo(x-17*s,y);c.fill();c.fillStyle='#b7c7cf';c.beginPath();c.roundRect(x-25*s,y-38*s,50*s,7*s,3*s);c.fill()}
- if(h){c.strokeStyle='#eef7fb';c.lineWidth=1.8;c.beginPath();c.moveTo(P.tip.x,P.tip.y-14*s-(calm?0:Math.sin(M.hop*Math.PI)*12*s)+14*s);if(h.y>y0){c.lineTo(P.tip.x,y0);c.lineTo(h.x,h.y)}else c.lineTo(h.x,h.y);c.stroke();
+ if(h&&!M.walk){c.strokeStyle='#eef7fb';c.lineWidth=1.8;c.beginPath();c.moveTo(P.tip.x,P.tip.y-14*s-(calm?0:Math.sin(M.hop*Math.PI)*12*s)+14*s);if(h.y>y0){c.lineTo(P.tip.x,y0);c.lineTo(h.x,h.y)}else c.lineTo(h.x,h.y);c.stroke();
   const idle=!h.path.length&&!M.busy&&!shutIn();if(idle){c.fillStyle='#fff';ell(h.x,h.y-8*s,7*s,9*s);c.fillStyle='#e4574a';c.beginPath();c.ellipse(h.x,h.y-8*s,7*s,9*s,0,Math.PI,0);c.fill()}
   c.strokeStyle='#dfe9ee';c.lineWidth=2.6;c.beginPath();c.arc(h.x-3*s,h.y+5*s,5*s,-.3,Math.PI*.95);c.stroke();
   if(h.junk!=null){if(h.junk<0){c.strokeStyle='#3f9a68';c.lineWidth=6*s;c.beginPath();for(const k of[-9,0,9]){c.moveTo(h.x,h.y);c.quadraticCurveTo(h.x+k*2,h.y+16*s,h.x+k*s,h.y+34*s)}c.stroke()}else{c.save();c.translate(h.x,h.y+4*s);c.scale(1.5*s,1.5*s);thing(h.junk,0,28);c.restore()}}}
  const T=M.task;if(T&&(T.kind==='build'||T.kind==='word')&&!T.won){for(let k=0;k<T.U.length;k++)if(!T.got[k]){const p=slot(k);c.fillStyle='#0b283a40';ell(p.x,p.y,p.r,p.r);c.strokeStyle=k===T.got.length?'#fff':'#ffffff90';c.lineWidth=k===T.got.length?4:3;c.setLineDash([8,8]);c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.stroke();c.setLineDash([])}}
  air.forEach(drawFish);for(const p of bits){c.fillStyle=p.col;ell(p.x,p.y,p.r,p.r)}
- drawHud();drawFloats();if(T?.model){const m=20*s,hh=H-y0-m*2;c.fillStyle='#1d4a63f4';c.beginPath();c.roundRect(Math.max(m,W/2-300*s),y0+m,Math.min(W-m*2,600*s),hh,22*s);c.fill();txt(T.s,W/2,y0+m+hh/2,Math.min(150*s,hh*.7,(W-80)/T.s.length/.8),(time-T.model)/.6,18)}drawEx()}
+ drawHud();drawHutBtn();drawFloats();if(T?.model){const m=20*s,hh=H-y0-m*2;c.fillStyle='#1d4a63f4';c.beginPath();c.roundRect(Math.max(m,W/2-300*s),y0+m,Math.min(W-m*2,600*s),hh,22*s);c.fill();txt(T.s,W/2,y0+m+hh/2,Math.min(150*s,hh*.7,(W-80)/T.s.length/.8),(time-T.model)/.6,18)}drawEx()}
+
+/* ---------- Croc's house ----------
+   Every catch leaves its letters in the bucket (hm.pail). Croc carries the bucket home and pours the letters into a jar (hm.jar: letter -> how many).
+   A thing for the house costs exactly the letters of its own word, and the child spells that word to get it, left to right, by ear and by picture.
+   The first time the letters show faintly in the empty places, so it is matching and is not recorded. After that the word is spelled from memory and goes into the shared record.
+   Letters are paid only when the word is finished, so closing never costs anything. A word spelled again earns a star, up to three.
+   What is still missing for the wished thing is looked for on the lake (fishTask) and always comes up in the next chest, so no thing is ever out of reach.
+   Words are limited to those with a recorded voice, easiest first. With exercises off, a thing is simply exchanged and named. */
+const atHome=()=>set.place==='home',GOODS=['МАК','СІК','СУП','КІТ','МЕД','СИР','ПЕС','РИБА','ВІКНО','ЛАМПА','ЧАШКА','КУБИК','МАШИНА','РАКЕТА','КВІТКА','ЛЯЛЬКА','ЯЛИНКА'];
+let hm={jar:{},pail:'',got:{},wish:''};
+const newRoom=()=>({t:0,air:[],pour:[],next:1.3,sp:null,hop:0,joy:0,pb:0,born:null});
+let Rm=newRoom();
+const tally=t=>{const n={};for(const q of t)n[q]=(n[q]||0)+1;return n};
+/* letters of w that are not in the jar yet (nor in the bucket, if that counts too) */
+const lacks=(w,pail)=>{const p=pail?tally(hm.pail):{};return Object.entries(tally(w)).flatMap(([q,n])=>Array(Math.max(0,n-(hm.jar[q]||0)-(p[q]||0))).fill(q))};
+/* three things on offer: new ones first, then words worth another go */
+const offers=()=>[...GOODS.filter(w=>!hm.got[w]),...GOODS.filter(w=>hm.got[w]).sort((a,b)=>hm.got[a]-hm.got[b])].slice(0,3);
+const wish=()=>{const O=offers();return O.includes(hm.wish)?hm.wish:O[0]};
+const stow=t=>{hm.pail=(hm.pail+[...t].filter(q=>ABC.includes(q)).join('')).slice(-80)};
+function carry(){if(L.walk||L.want)return;L.want=1;tone(523,0,.2,.07,660)}
+function foldMenu(){if(!panel.classList.contains('min'))$('hide').onclick()}
+
+function enterHome(){Rm=newRoom();Rm.pour=[...hm.pail];for(const q of hm.pail)hm.jar[q]=Math.min(99,(hm.jar[q]||0)+1);hm.pail='';find('hut');
+ msg(Rm.pour.length?'Крокодил приніс літери додому.':'Це хата Крокодила. Налови літер і вибери щось для неї.',5);later(.3,()=>recite(['_ЦЕ','ХАТА']));save()}
+
+/* the room: door, jar, table and shelf stand still; s is its scale, y0 the line where wall meets floor */
+function den(){const p=panel.getBoundingClientRect();if(!Rm.pb||panel.classList.contains('min'))Rm.pb=Math.min(p.bottom,H*.4),Rm.pr=p.right;
+ const port=W<H,ch=clamp(H*.2,92,168),t=port?Rm.pb+8:6,bot=H-ch-16,s=clamp(port?Math.min(W/560,(bot-t)/620):Math.min(W/1050,(bot-t)/520),.3,1.5),y0=bot-118*s,x=v=>v*W/(port?560:1050);
+ return{port,ch,bot,s,y0,door:x(port?60:94),jar:[x(port?262:430),y0+88*s],croc:[x(port?140:318),y0+86*s],table:[x(port?400:600),y0+34*s],shelf:[x(port?404:905),port?[290,410]:[165,285]],win:port?[x(150),y0-345*s]:[Math.max(x(560),Rm.pb>y0-350*s?Rm.pr+88*s:0),y0-275*s]}}
+/* where each thing stands: x, y of its foot, size */
+function spotOf(w,d){const{s,y0,port}=d,[tx,ty]=d.table,[sx,[a,b]]=d.shelf,X=v=>v*W/(port?560:1050),on=(k)=>[tx+k*50*s,ty-88*s,.5*s],sh=(k,h)=>[sx+k*68*s,y0-h*s,.62*s];
+ return{СУП:()=>on(-1.5),СІК:()=>on(-.5),МЕД:()=>on(.5),СИР:()=>on(1.5),МАК:()=>sh(-1,a),РИБА:()=>sh(0,a),ЧАШКА:()=>sh(1,a),КУБИК:()=>sh(-1.05,b),МАШИНА:()=>sh(-.05,b),РАКЕТА:()=>sh(1,b),
+  ВІКНО:()=>[d.win[0],d.win[1]+75*s,1.45*s],ЛАМПА:()=>[X(port?212:752),y0+14*s,1.9*s],ЯЛИНКА:()=>[X(port?145:212),y0+12*s,1.8*s],КВІТКА:()=>[X(port?518:1012),y0+18*s,1.15*s],КІТ:()=>[X(port?348:520),y0+108*s,.8*s],ПЕС:()=>[X(port?500:880),y0+108*s,.86*s],ЛЯЛЬКА:()=>[X(port?424:704),y0+110*s,.8*s]}[w]()}
+function cards(){const d=den(),O=offers(),g=10,w=Math.min(230,(W-g*4)/3),x0=W/2-(w*3+g*2)/2;return O.map((t,i)=>({t,x:x0+i*(w+g),y:H-d.ch-8,w,h:d.ch}))}
+
+/* ---------- spelling a word to get the thing ---------- */
+function choose(w){hm.wish=w;const miss=lacks(w);if(miss.length){Rm.nag=time;Rm.nagW=w;tone(392,0,.2,.06,330);recite([w]);msg(`Бракує літер: ${miss.join(', ')}. Крокодил пошукає їх на озері.`,6);save();return}
+ foldMenu();if(!set.tasks){gain(w);return}
+ const own=Object.keys(hm.jar).filter(q=>hm.jar[q]&&!w.includes(q)&&![...w].some(z=>twin(z,q))),spare=[...'АОУМНСЛК'].filter(q=>!w.includes(q)&&!own.includes(q)),more=shuffle(own).concat(shuffle(spare)).slice(0,w.length<4?2:w.length<6?3:2);
+ Rm.sp={w,n:0,tiles:shuffle([...w,...more]).map(q=>({q,slot:-1,bad:-9})),miss:0,slips:0,ghost:!hm.got[w]&&know(w)<1||!canHear(),won:0,lock:0,born:time};askWord()}
+function askWord(){const e=Rm.sp;if(!e)return;recite(['_СЛОВО',...twiceSaid(e.w)]);msg('Склади слово з літер, зліва направо.',6)}
+function spBox(){const e=Rm.sp,d=den(),n=e.tiles.length,w=Math.min(660,W-16),per=W<600?Math.ceil(n/2):n,rows=Math.ceil(n/per),r=Math.min(44,(w-30)/(per*2.3),H*.085),h=r*(3.1+rows*2.4)+16,t=(d.port?Rm.pb:Math.min(Rm.pb,H*.3))+34,y=clamp(H*.5-h/2,t,Math.max(t,H-h-10)),x=W/2-w/2,pic=r*3,k=e.w.length,sr=Math.min(r,(w-pic-34)/(k*2.15)),sx=x+pic+16+(w-pic-32)/2;
+ return{x,y,w,h,r,sr,pic:[x+16+pic/2,y+r*2.75,pic],slot:i=>[sx+(i-(k-1)/2)*sr*2.15,y+r*1.6],home:i=>{const row=Math.floor(i/per),m=Math.min(per,n-row*per);return[W/2+(i-row*per-(m-1)/2)*r*2.3,y+r*(4.3+row*2.4)]},say:[x+30,y],shut:[x+w-26,y]}}
+function spTap(x,y){const e=Rm.sp,b=spBox(),near=([a,c_],r)=>Math.hypot(x-a,y-c_)<r;if(e.won)return;
+ if(near(b.shut,30)){hush();Rm.sp=null;msg('Гаразд. Літери лишилися в глечику.',4);return}
+ if(near(b.say,34)||near([b.pic[0],b.pic[1]-b.r*1.3],b.r*1.4)){askWord();return}
+ if(e.lock>time)return;const i=e.tiles.findIndex((t,i)=>t.slot<0&&near(b.home(i),b.r*1.12));if(i<0)return;const t=e.tiles[i];
+ if(t.q!==e.w[e.n]){t.bad=time;e.miss++;e.slips++;e.lock=time+.5;tone(330,0,.2,.05,277);recite([e.slips>1?e.w:'_ЩЕРАЗ',...(e.slips>1?[]:[e.w])]);msg(e.slips>1?'Ось потрібна літера, вона підстрибує.':'Послухай слово ще раз. Яка літера далі?',5);return}
+ t.slot=e.n++;t.pop=time;e.slips=0;tone([523,587,659,698,784,880,988,1047][e.n-1]||1047,0,.3,.08);
+ if(e.n===e.w.length){finish(e);return}
+ /* each finished pair of letters is read out, so the word grows by ear too */let c0=0;for(const u of units(e.w)){c0+=u.length;if(c0===e.n&&u.length>1&&bank[u]){recite([u]);break}}}
+async function finish(e){const M=Rm;e.won=time;if(!e.ghost)credit(e.w,!e.miss);chime(1);await Promise.race([Promise.all([recite([e.w,pick(PRAISE)]),nap(1300)]),nap(4000)]);if(Rm!==M||M.sp!==e)return;M.sp=null;gain(e.w,1)}
+function gain(w,said){for(const q of w)hm.jar[q]=Math.max(0,(hm.jar[q]||0)-1);const n=hm.got[w]=Math.min(3,(hm.got[w]||0)+1),d=den(),[x,y,k]=spotOf(w,d);hm.wish='';Rm.born={w,t:time};Rm.hop=1;Rm.joy=time+2;puff(x,y-50*k,30,'#ffe06a');chime();if(!said)recite([w]);float(syll(w).join('-'),x,y-110*k,4);
+ find('trade');if(GOODS.filter(w=>hm.got[w]).length>=8)find('cosy');if(GOODS.every(w=>hm.got[w]))find('full');msg(n>1?`${w}! Ще одна зірочка.`:`${w}! Тепер це в хаті.`,5);save()}
+
+function homeTap(x,y){if(Rm.sp){spTap(x,y);return}const d=den(),{s}=d;
+ const k=cards().find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(k){choose(k.t);return}
+ if(Math.abs(x-d.door)<58*s&&y<d.y0+24*s&&y>d.y0-240*s){goTo('lake');return}
+ const near=GOODS.filter(w=>hm.got[w]).map(w=>{const[a,b,z]=spotOf(w,d);return[w,Math.hypot(x-a,y-(b-50*z)),z,a,b]}).filter(q=>q[1]<62*q[2]+6).sort((p,q)=>p[1]-q[1])[0];
+ if(near){const[w,,z,a,b]=near;Rm.born={w,t:time};hush();slide(syll(w).length);float(syll(w).join('-'),a,b-110*z,3.5);later(syll(w).length*.45,()=>recite([w]));return}
+ if(Math.hypot(x-d.jar[0],y-d.jar[1]+45*s)<56*s){const J=Object.entries(hm.jar).filter(q=>q[1]).sort(([a],[b])=>a.localeCompare(b,'uk'));tone(784,0,.2,.07,988);msg(J.length?'У глечику: '+J.map(([q,n])=>n>1?`${q}×${n}`:q).join(', ')+'.':'Глечик порожній. Час на риболовлю!',6);return}
+ if(Math.hypot(x-d.croc[0],y-d.croc[1]+60*s)<70*s){Rm.hop=1;Rm.joy=time+1;tone(220,0,.15,.12,330);tone(330,.12,.2,.1,247)}}
+
+function homeStep(dt){const M=Rm;M.t+=dt;M.hop=Math.max(0,M.hop-dt*1.8);
+ for(const f of floats)f.a+=dt;floats=floats.filter(f=>f.a<f.life);for(const p of bits){p.t-=dt;p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}bits=bits.filter(p=>p.t>0);
+ if(M.pour.length&&M.t>M.next){M.next=M.t+Math.min(.16,2.4/M.pour.length);const q=M.pour.shift();M.air.push({q,k:0});tone(isV(q)?784:659,0,.18,.04);if(!M.pour.length){M.joy=time+1.5;msg('Вибери річ унизу. Вона коштує стільки літер, скільки в її слові.',7)}}
+ for(const f of M.air)f.k+=dt*2.2;M.air=M.air.filter(f=>f.k<1);
+ if(M.sp){const b=spBox();M.sp.tiles.forEach((t,i)=>{const[x,y]=t.slot<0?b.home(i):b.slot(t.slot),r=t.slot<0?b.r:b.sr,e=t.x===undefined?1:Math.min(1,dt*14);if(e===1)Object.assign(t,{x,y,r});else{t.x+=(x-t.x)*e;t.y+=(y-t.y)*e;t.r+=(r-t.r)*e}})}
+ noise(0);playMusic()}
+
+/* ---------- drawing the house ---------- */
+const HP={...PIC,
+ МАК(){c.save();c.translate(0,-8);PIC.МАК();c.restore();c.fillStyle='#3d8fc4';c.beginPath();c.moveTo(-15,-34);c.lineTo(15,-34);c.quadraticCurveTo(24,-12,13,0);c.lineTo(-13,0);c.quadraticCurveTo(-24,-12,-15,-34);c.fill();c.fillStyle='#ffd23c';c.fillRect(-18,-22,36,5)},
+ РИБА(){c.fillStyle='#d8f0fa';ell(0,-44,46,43);c.fillStyle='#7cc4e2';c.beginPath();c.arc(0,-43,42,-.25,Math.PI+.25);c.fill();c.fillStyle='#e6cf9a';ell(0,-10,26,7);c.strokeStyle='#3f9a68';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(22,-10);c.quadraticCurveTo(30,-26,22,-42);c.stroke();c.save();c.translate(-4,-20);c.scale(.52,.52);PIC.РИБА();c.restore();c.fillStyle='#ffffff90';ell(-26,-62,6,11,.5);c.strokeStyle='#9cc9dc';c.lineWidth=5;c.beginPath();c.ellipse(0,-84,26,5,0,0,TAU);c.stroke()},
+ МЕД(){c.fillStyle='#f2a51f';c.beginPath();c.roundRect(-34,-76,68,76,20);c.fill();c.fillStyle='#ffd36a';c.beginPath();c.roundRect(-25,-66,12,44,6);c.fill();c.fillStyle='#fff7e0';c.beginPath();c.roundRect(-20,-48,42,30,8);c.fill();c.fillStyle='#2b2325';ell(2,-33,12,8);c.fillStyle='#ffd23c';c.fillRect(-3,-40.500,4,15);c.fillRect(5,-40,4,14);c.fillStyle='#d5eaf5';ell(-3,-44,6,4,.6);ell(6,-44,6,4,-.6);c.fillStyle='#d9432f';c.beginPath();c.roundRect(-38,-92,76,20,8);c.fill();c.fillStyle='#fff';for(let i=0;i<4;i++)ell(-27+i*18,-82,3.500,3.500)},
+ СИР(){c.fillStyle='#ffd23c';c.beginPath();c.moveTo(-50,-36);c.lineTo(46,-36);c.lineTo(46,0);c.lineTo(-50,0);c.fill();c.fillStyle='#ffe58a';c.beginPath();c.moveTo(-50,-36);c.lineTo(20,-74);c.quadraticCurveTo(46,-62,46,-36);c.fill();c.fillStyle='#e0a820';ell(-24,-17,9,8);ell(6,-22,6,6);ell(28,-12,8,7);ell(14,-52,9,5)},
+ ВІКНО(){const T=SKY[set.sky],q=c.createLinearGradient(0,-94,0,-8);q.addColorStop(0,T.a);q.addColorStop(1,T.b);c.fillStyle=q;c.fillRect(-42,-94,84,86);c.save();c.beginPath();c.rect(-42,-94,84,86);c.clip();c.fillStyle=T.orb;ell(20,-74,8,8);tri([[-32,-16],[-22,-46],[-12,-16]],T.tree);c.fillStyle='#fff';ell(-18,-6,34,16);ell(26,-6,28,12);for(let i=0;i<9;i++){const u=((calm?.5:time*(.09+i%3*.03))+i*.23)%1;ell(-38+(i*37)%78,-94+u*86,1.700,1.700)}c.restore();c.strokeStyle='#f6ead2';c.lineWidth=7;c.strokeRect(-44,-96,88,90);c.lineWidth=5;c.beginPath();c.moveTo(0,-94);c.lineTo(0,-8);c.moveTo(-42,-54);c.lineTo(42,-54);c.stroke();c.fillStyle='#e4574a';for(const k of[-1,1]){c.beginPath();c.moveTo(k*54,-104);c.lineTo(k*10,-104);c.quadraticCurveTo(k*22,-60,k*54,-44);c.fill()}c.fillStyle='#b9822f';c.beginPath();c.roundRect(-60,-108,120,6,3);c.fill();c.fillStyle='#f6ead2';c.beginPath();c.roundRect(-54,-8,108,8,3);c.fill()},
+ ЛАМПА(){c.fillStyle='#ffe58a38';ell(0,-78,52,42);c.strokeStyle='#7a5236';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(0,-4);c.lineTo(0,-68);c.stroke();c.fillStyle='#7a5236';ell(0,-4,20,5);c.fillStyle='#fff4c4';ell(0,-66,11,7);c.fillStyle='#ff9d3c';c.beginPath();c.moveTo(-16,-104);c.lineTo(16,-104);c.lineTo(31,-66);c.lineTo(-31,-66);c.fill();c.fillStyle='#ffc27a';c.beginPath();c.moveTo(-9,-104);c.lineTo(1,-104);c.lineTo(-3,-66);c.lineTo(-19,-66);c.fill()},
+ ЧАШКА(){c.strokeStyle='#2f79c4';c.lineWidth=9;c.beginPath();c.arc(34,-36,15,-1.4,1.500);c.stroke();c.fillStyle='#4a9be0';c.beginPath();c.moveTo(-36,-62);c.lineTo(36,-62);c.quadraticCurveTo(36,-6,12,-4);c.lineTo(-12,-4);c.quadraticCurveTo(-36,-6,-36,-62);c.fill();c.fillStyle='#2f79c4';ell(0,-62,36,8);c.fillStyle='#8a4a2a';ell(0,-61,30,5.500);c.fillStyle='#fff';for(const x of[-18,0,18])ell(x,-36,5.500,5.500);c.fillStyle='#e6f3fa';ell(0,-3,34,5)},
+ КУБИК(){c.fillStyle='#e4574a';c.beginPath();c.roundRect(-38,-68,62,68,7);c.fill();tri([[-34,-68],[-16,-86],[42,-86],[24,-68]],'#ff8a78');tri([[24,-66],[42,-86],[42,-20],[24,-3]],'#b83c32');c.fillStyle='#fff7e0';c.beginPath();c.roundRect(-30,-60,46,52,6);c.fill();c.save();letters('А',-7,-34,27);c.restore()},
+ МАШИНА(){c.fillStyle='#e4574a';c.beginPath();c.moveTo(-30,-40);c.quadraticCurveTo(-22,-70,-4,-70);c.lineTo(12,-70);c.quadraticCurveTo(26,-68,34,-42);c.fill();c.beginPath();c.roundRect(-56,-44,112,32,12);c.fill();c.fillStyle='#d5eefa';c.beginPath();c.moveTo(-20,-44);c.quadraticCurveTo(-14,-62,-4,-62);c.lineTo(1,-62);c.lineTo(1,-44);c.fill();c.beginPath();c.moveTo(7,-62);c.quadraticCurveTo(18,-62,25,-44);c.lineTo(7,-44);c.fill();c.fillStyle='#ffd23c';ell(53,-32,5,6);for(const x of[-30,30]){c.fillStyle='#22313b';ell(x,-12,14,14);c.fillStyle='#dfe9ee';ell(x,-12,6,6)}},
+ РАКЕТА(){c.fillStyle='#ffb02e';tri([[-12,-18],[0,4],[12,-18]],'#ffb02e');tri([[-16,-50],[-36,-14],[-14,-20]],'#d9432f');tri([[16,-50],[36,-14],[14,-20]],'#d9432f');c.fillStyle='#eef4f8';c.beginPath();c.moveTo(-18,-16);c.quadraticCurveTo(-30,-72,0,-112);c.quadraticCurveTo(30,-72,18,-16);c.fill();c.fillStyle='#d9432f';c.beginPath();c.moveTo(-14,-88);c.quadraticCurveTo(-8,-104,0,-112);c.quadraticCurveTo(8,-104,14,-88);c.fill();c.fillStyle='#2f79c4';ell(0,-62,12,12);c.fillStyle='#bfe8fa';ell(0,-62,8,8);c.fillStyle='#c4d3dc';c.fillRect(-19,-24,38,8)},
+ КВІТКА(){c.strokeStyle='#4c8f45';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(0,-34);c.lineTo(0,-76);c.stroke();c.fillStyle='#4c8f45';ell(-14,-50,14,6,.6);ell(14,-54,14,6,-.6);c.fillStyle='#e87aa6';for(let i=0;i<6;i++){const a=i*TAU/6;ell(Math.cos(a)*15,-90+Math.sin(a)*15,11,11)}c.fillStyle='#ffd23c';ell(0,-90,10,10);c.fillStyle='#c9713f';c.beginPath();c.moveTo(-24,-34);c.lineTo(24,-34);c.lineTo(17,0);c.lineTo(-17,0);c.fill();c.fillStyle='#e08a52';c.beginPath();c.roundRect(-28,-42,56,11,4);c.fill()},
+ ЛЯЛЬКА(){c.fillStyle='#f3c7a2';c.beginPath();c.roundRect(-14,-16,10,16,4);c.roundRect(4,-16,10,16,4);c.fill();c.strokeStyle='#f3c7a2';c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(-12,-50);c.lineTo(-30,-34);c.moveTo(12,-50);c.lineTo(30,-34);c.stroke();c.fillStyle='#9a7fd8';c.beginPath();c.moveTo(-13,-58);c.lineTo(13,-58);c.quadraticCurveTo(20,-30,32,-12);c.lineTo(-32,-12);c.quadraticCurveTo(-20,-30,-13,-58);c.fill();c.fillStyle='#fff';for(const x of[-14,0,14])ell(x,-21,3,3);c.fillStyle='#d98a2b';ell(-25,-76,9,14,.3);ell(25,-76,9,14,-.3);ell(0,-84,24,22);c.fillStyle='#f3c7a2';ell(0,-78,20,19);c.fillStyle='#d98a2b';c.beginPath();c.arc(0,-83,21,Math.PI,0);c.quadraticCurveTo(0,-94,-21,-83);c.fill();c.fillStyle='#1c282f';ell(-7,-77,2.500,3.200);ell(7,-77,2.500,3.200);c.fillStyle='#f58aa580';ell(-12,-71,4,3);ell(12,-71,4,3);c.strokeStyle='#c0392b';c.lineWidth=2.500;c.beginPath();c.arc(0,-73,6,.4,2.740);c.stroke();tri([[0,-102],[-14,-110],[-14,-95]],'#e4574a');tri([[0,-102],[14,-110],[14,-95]],'#e4574a')},
+ ЯЛИНКА(){c.fillStyle='#6b4a35';c.fillRect(-6,-16,12,16);for(let i=0;i<3;i++)tri([[-40+i*9,-12-i*26],[0,-54-i*24],[40-i*9,-12-i*26]],i%2?'#3a8a5c':'#2f774e');['#ffd23c','#e4574a','#5fb8e0','#e87aa6','#ffd23c','#e4574a'].forEach((q,i)=>{c.fillStyle=calm||Math.sin(time*2+i*2)>-.5?q:mix(q,'#2f774e',.4);ell([-20,2,21,-11,12,0][i],[-19,-26,-18,-44,-47,-70][i],4.500,4.500)});c.fillStyle='#ffd23c';c.beginPath();for(let i=0;i<10;i++){const r=i%2?4.500:11,t=i*TAU/10-Math.PI/2;c.lineTo(Math.cos(t)*r,-104+Math.sin(t)*r)}c.fill()}};
+function put(w,x,y,k){c.save();c.translate(x,y);c.scale(k,k);HP[w]();c.restore()}
+/* Croc on his feet, looking right; o: walk, bucket, joy, hat */
+function crocUp(x,y,s,o={}){const G='#4aa35c',D='#3a8a4c',w=o.walk&&!calm?Math.sin(time*11):0;c.save();c.translate(x,y-Math.abs(w)*4*s-(o.up||0));c.scale(s*(o.dir||1),s);
+ c.fillStyle=G;c.beginPath();c.moveTo(-14,-46);c.quadraticCurveTo(-50,-36,-84,-6);c.quadraticCurveTo(-44,-6,-4,-16);c.fill();for(const[a,b]of[[-60,-20],[-44,-28],[-28,-38]])tri([[a-7,b+5],[a-2,b-10],[a+7,b+1]],'#2f774e');
+ c.strokeStyle=D;c.lineWidth=16;c.lineCap='round';c.beginPath();c.moveTo(-10,-22);c.lineTo(-10+w*9,-7);c.moveTo(12,-22);c.lineTo(12-w*9,-7);c.stroke();c.fillStyle=D;ell(-6+w*9,-4,13,6);ell(17-w*9,-4,13,6);
+ for(let i=0;i<4;i++)tri([[-23-(i===1||i===2?5:0),-40-i*15],[-39-(i===1||i===2?4:0),-50-i*15],[-20-(i===1||i===2?5:0),-55-i*15]],'#2f774e');
+ c.fillStyle=G;ell(0,-54,28,42);c.fillStyle='#cfe8b0';ell(9,-48,17,33);const open=o.joy?.22+.1*Math.abs(Math.sin(time*9)):.03;c.save();c.translate(16,-100);c.rotate(open);c.fillStyle=D;c.beginPath();c.roundRect(-14,0,72,13,6);c.fill();c.fillStyle='#b9554a';if(o.joy)c.fillRect(0,-1,50,5);c.restore();
+ c.fillStyle=G;ell(8,-108,25,20);c.beginPath();c.roundRect(4,-116,76,18,9);c.fill();ell(74,-114,8,8);for(let i=0;i<4;i++)tri([[36+i*11,-99],[41+i*11,-90],[46+i*11,-99]],'#fff');c.fillStyle='#22563a';ell(76,-117,2.400,2);c.fillStyle=G;ell(9,-125,11,11);c.fillStyle='#fff';ell(11,-126,8,8);c.fillStyle='#1c282f';ell(14,-125,3.600,4.200);c.fillStyle='#f58aa580';ell(17,-107,6,4);
+ c.fillStyle='#2f79c4';c.beginPath();c.roundRect(-20,-92,44,11,5);c.fill();c.beginPath();c.roundRect(-16,-88,12,28,4);c.fill();
+ if(lk.gems>0){c.save();c.translate(-3,-20);c.fillStyle='#fff';c.beginPath();c.moveTo(-20,-114);c.quadraticCurveTo(-22,-140,2,-138);c.quadraticCurveTo(24,-138,20,-122);c.fill();c.fillStyle='#22313b';c.beginPath();c.roundRect(-20,-122,42,8,4);c.fill();c.fillStyle='#f2b632';ell(4,-128,4,4);c.restore()}
+ if(o.bucket){c.save();c.translate(42,-14);c.rotate(o.tip||w*.06);c.fillStyle='#8ea3ad';c.beginPath();c.moveTo(-23,-34);c.lineTo(23,-34);c.lineTo(17,0);c.lineTo(-17,0);c.fill();c.fillStyle='#b7c7cf';c.beginPath();c.roundRect(-25,-38,50,7,3);c.fill();c.strokeStyle='#b7c7cf';c.lineWidth=3;c.beginPath();c.arc(0,-36,20,Math.PI,0);c.stroke();c.restore()}
+ c.strokeStyle=G;c.lineWidth=12;c.beginPath();c.moveTo(4,-72);if(o.bucket)c.quadraticCurveTo(20,-62,40,-68);else c.quadraticCurveTo(22,-56,34,o.joy?-78:-52);c.stroke();c.restore()}
+function hutBtn(){const h=hud();if(!atLake()||L.walk||!h)return null;const r=Math.max(27,33*h.s);return{x:W-r-12,y:h.y+r+10,r}}
+function drawHutBtn(){const q=hutBtn();if(!q)return;const{x,y,r}=q,hot=hm.pail.length>=8||L.want,z=calm||!hot?1:1+.06*Math.sin(time*5);c.fillStyle='#0b283a44';ell(x,y+4,r*z,r*z);c.fillStyle=hot?'#ff8a3c':'#fff';ell(x,y,r*z,r*z);c.fillStyle='#eaf6fc';ell(x,y,(r-4)*z,(r-4)*z);c.save();c.translate(x,y+r*.52);c.scale(r*.0112,r*.0112);PIC.ХАТА();c.restore()}
+
+function drawCard(q){const{t,x,y,w,h}=q,need=lacks(t),ok=!need.length,again=hm.got[t],have=tally(t);for(const n of need)have[n]--;
+ c.fillStyle='#0b283a55';c.beginPath();c.roundRect(x,y+5,w,h,18);c.fill();c.fillStyle=ok?'#fdfeff':'#d3e3ec';c.beginPath();c.roundRect(x,y,w,h,18);c.fill();if(ok){c.strokeStyle='#ff8a3c';c.lineWidth=calm?4:4+1.500*Math.sin(time*4);c.beginPath();c.roundRect(x,y,w,h,18);c.stroke()}
+ /* a word that is already known comes without its picture: it has to be read */const ph=h*.52;
+ if(again){icon('gift',x+w/2,y+10+ph*.5,ph/24);for(let i=0;i<3;i++){c.fillStyle=i<again?'#f2b632':'#c5d5de';ell(x+w-14,y+16+i*13,4.500,4.500)}}else{c.save();if(!ok)c.globalAlpha=.75;put(t,x+w/2,y+10+ph,ph/112);c.restore()}
+ const z=Math.min(h*.27,(w-16)/t.length/.8),cy=y+h-z*.72,wob=Rm.nagW===t&&!calm&&time-Rm.nag<.7?Math.sin((time-Rm.nag)*38)*4:0;c.save();c.font=LF;c.textAlign='left';c.textBaseline='alphabetic';c.translate(x+w/2,cy);c.scale(z/100,z/100);const ws=[...t].map(q=>c.measureText(q).width+6);let u=-ws.reduce((a,b)=>a+b,0)/2;
+ [...t].forEach((q,i)=>{const got=have[q]-->0;c.globalAlpha=got?1:.75;if(got){c.fillStyle=ink(q);c.fillText(q,u,36)}else{c.strokeStyle='#5f8296';c.lineWidth=5;c.setLineDash([9,7]);c.strokeText(q,u,36+wob*3);c.setLineDash([])}u+=ws[i]});c.restore()}
+function drawJar(x,y,s){const J=Object.entries(hm.jar).flatMap(([q,n])=>Array(n).fill(q)),hide=Rm.pour.length+Rm.air.length,N=Math.max(0,J.length-hide),L_=J.filter((_,i)=>i%Math.max(1,Math.ceil(J.length/18))===0).slice(0,Math.min(18,N));
+ c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#0b283a22';ell(0,0,42,8);c.fillStyle='#cfeaf5b0';c.beginPath();c.moveTo(-24,-96);c.lineTo(24,-96);c.quadraticCurveTo(44,-80,44,-56);c.lineTo(40,-6);c.quadraticCurveTo(38,0,30,0);c.lineTo(-30,0);c.quadraticCurveTo(-38,0,-40,-6);c.lineTo(-44,-56);c.quadraticCurveTo(-44,-80,-24,-96);c.fill();
+ L_.forEach((q,i)=>{const r=Math.floor(i/4);c.save();c.translate(-27+(i%4)*18+(r%2)*3,-13-r*17);c.rotate(Math.sin(i*5.3)*.5);letters(q,0,0,12);c.restore()});
+ c.strokeStyle='#ffffffc0';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(-33,-62);c.lineTo(-31,-26);c.stroke();c.fillStyle='#e4574a';c.beginPath();c.roundRect(-30,-106,60,13,5);c.fill();c.restore()}
+function drawHome(){const d=den(),{s,y0,bot}=d,N=set.sky===3,M=Rm,own=w=>hm.got[w];
+ /* wall and floor */c.fillStyle=N?'#c9a878':'#f3dcb4';c.fillRect(0,0,W,y0);c.fillStyle=N?'#bf9c6b':'#ecd09f';for(let x=0,i=0;x<W;x+=64*s,i++)if(i%2)c.fillRect(x,0,64*s,y0);c.fillStyle='#a8774c';c.fillRect(0,y0-10*s,W,12*s);c.fillStyle='#c08a58';c.fillRect(0,y0,W,H-y0);c.strokeStyle='#a87446';c.lineWidth=2;c.beginPath();for(let i=1;i<9;i++){const y=y0+i*i*4*s+8*s;if(y>H)break;c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
+ c.fillStyle='#e4574a';ell(d.port?W*.5:W*.5,y0+92*s,(d.port?210:330)*s,30*s);c.fillStyle='#ffd9a0';ell(W*.5,y0+92*s,(d.port?180:295)*s,22*s);c.fillStyle='#e4675a';ell(W*.5,y0+92*s,(d.port?145:250)*s,14*s);
+ /* door back to the lake */c.fillStyle='#7a4a2c';c.beginPath();c.roundRect(d.door-54*s,y0-236*s,108*s,238*s,[50*s,50*s,0,0]);c.fill();c.fillStyle='#3d8fc4';c.beginPath();c.roundRect(d.door-44*s,y0-226*s,88*s,228*s,[42*s,42*s,0,0]);c.fill();c.fillStyle='#eaf6fc';ell(d.door,y0-164*s,34*s,30*s);c.save();c.translate(d.door,y0-146*s);c.scale(.52*s,.52*s);PIC.РИБА();c.restore();c.fillStyle='#ffd23c';ell(d.door+32*s,y0-96*s,6*s,6*s);
+ if(M.t>4&&!M.sp&&offers().every(w=>lacks(w).length)){c.strokeStyle='#ff8a3c';c.lineWidth=(4+(calm?0:1.500*Math.sin(time*4)))*s;c.beginPath();c.roundRect(d.door-54*s,y0-236*s,108*s,238*s,[50*s,50*s,0,0]);c.stroke()}
+ /* shelf and table */const[sx,pl]=d.shelf;for(const h of pl){c.fillStyle='#8a5a34';for(const k of[-80,74])c.fillRect(sx+k*s,y0-h*s,6*s,20*s);c.fillStyle='#a56d3f';c.beginPath();c.roundRect(sx-106*s,y0-h*s,212*s,10*s,4*s);c.fill()}
+ const[tx,ty]=d.table,order_=GOODS.filter(w=>own(w)||offers().includes(w)),back=w=>!['КІТ','ПЕС','ЛЯЛЬКА','СУП','СІК','МЕД','СИР'].includes(w);
+ const show=w=>{const[x,y,k]=spotOf(w,d);if(!own(w)){c.save();c.beginPath();c.strokeStyle='#8a5a3490';c.lineWidth=2.500;c.setLineDash([6,7]);c.arc(x,y-46*k,38*k,0,TAU);c.stroke();c.restore();return}const b=M.born?.w===w?clamp((time-M.born.t)*2,0,1):1;put(w,x,y-(calm?0:Math.sin(b*Math.PI)*26*s),k)};
+ order_.filter(back).forEach(show);
+ c.fillStyle='#8a5a34';for(const k of[-92,80])c.fillRect(tx+k*s,ty-82*s,12*s,82*s);c.fillStyle='#b57a48';c.beginPath();c.roundRect(tx-108*s,ty-90*s,216*s,14*s,5*s);c.fill();order_.filter(w=>!back(w)).forEach(show);
+ /* Croc brings the bucket in and pours it out */const[cx,cy]=d.croc,u=clamp(M.t/1.1,0,1),pouring=M.t>1.1&&(M.pour.length||M.air.length);drawJar(...d.jar,s*1.100);crocUp(d.door+(cx-d.door)*u,cy,s*1.120,{walk:u<1,bucket:u<1||pouring,tip:pouring?.7:0,joy:M.joy>time||talking>time&&M.sp?.won,up:calm?0:Math.sin(M.hop*Math.PI)*16*s});
+ for(const f of M.air){const x0=cx+60*s,Y0=cy-30*s,x=x0+(d.jar[0]-x0)*f.k,y=Y0+(d.jar[1]-90*s-Y0)*f.k-Math.sin(f.k*Math.PI)*70*s;letters(f.q,x,y,24*s)}
+ if(!M.sp)cards().forEach(drawCard);for(const p of bits){c.fillStyle=p.col;ell(p.x,p.y,p.r,p.r)}drawFloats();if(M.sp)drawSpell()}
+function drawSpell(){const e=Rm.sp,b=spBox();c.fillStyle='#0b283a88';c.fillRect(0,0,W,H);c.fillStyle='#0b283a55';c.beginPath();c.roundRect(b.x,b.y+9,b.w,b.h,26);c.fill();c.fillStyle='#1d4a63';c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,26);c.fill();
+ const[px,py,pw]=b.pic;c.fillStyle='#e6f3fa';c.beginPath();c.roundRect(px-pw*.46,py-pw*.8,pw*.92,pw*.86,16);c.fill();put(e.w,px,py-pw*.02,pw*.0064);
+ for(let i=0;i<e.w.length;i++){const[x,y]=b.slot(i),now=i===e.n;c.fillStyle='#0b283a50';ell(x,y,b.sr,b.sr);c.strokeStyle=now?'#ff8a3c':'#8fc4dc';c.lineWidth=now?4:2.500;c.setLineDash([7,7]);c.beginPath();c.arc(x,y,b.sr*.96,0,TAU);c.stroke();c.setLineDash([]);if(e.ghost&&i>=e.n){c.fillStyle='#ffffff50';ell(x,y,b.sr*.86,b.sr*.86);letters(e.w[i],x,y,b.sr*.9,.45)}}
+ const hint=e.slips>1?e.tiles.find(t=>t.slot<0&&t.q===e.w[e.n]):null;for(const t of e.tiles){if(t.x===undefined||e.won&&t.slot<0)continue;const w=!calm&&time-t.bad<.5?Math.sin((time-t.bad)*40)*6:0,j=t===hint&&!calm?Math.abs(Math.sin(time*5))*9:e.won&&!calm?Math.max(0,Math.sin((time-e.won)*6-t.slot*.7))*8:0;if(t===hint){c.fillStyle='#ffd23c';ell(t.x,t.y-j,t.r*1.120,t.r*1.120)}snowball(t.x+w,t.y-j,t.r*.96);letters(t.q,t.x+w,t.y-j,t.r*.96,1,t.pop)}
+ speaker(b.say[0],b.say[1],25);const[zx,zy]=b.shut;c.fillStyle='#fff';ell(zx,zy,19,19);c.strokeStyle='#5d8299';c.lineWidth=3.200;c.lineCap='round';c.beginPath();c.moveTo(zx-6,zy-6);c.lineTo(zx+6,zy+6);c.moveTo(zx+6,zy-6);c.lineTo(zx-6,zy+6);c.stroke()}
 
 /* ---------- good night ----------
    The game has an end. Active minutes are counted per day (a day turns at four in the morning). Two minutes before the limit Dino says that night is near;
@@ -1106,7 +1240,7 @@ function morning(greet){bye=null;late=0;document.body.classList.remove('bye');se
 function clock(dt){if(day.d!==gameDay()){const was=!!bye||day.shut;newDay();if(was)morning(1)}
  if(bye||!$('adult').hidden)return;if(time-touched<60)day.s+=dt;const l=leftToday();
  if(l<120&&!day.warned&&!ex){day.warned=1;if(set.sky<2){set.sky=2;labels();scenery()}msg('Скоро ніч. Ще трошки пограємо.',7);later(talking>time?3:.2,()=>recite(['_СКОРО']))}
- if(l<=0){late+=dt;if(late>90&&ex){ex=null;hush()}if(!ex&&!held.size&&!fly.length&&!(atLake()&&L.busy)&&talking<time&&!grown.some(g=>g.t<GROW)||late>100)goodNight()}}
+ if(l<=0){late+=dt;if(late>90&&ex){ex=null;hush()}if(!ex&&!held.size&&!fly.length&&!(atLake()&&L.busy)&&!(atHome()&&(Rm.sp||Rm.pour.length))&&talking<time&&!grown.some(g=>g.t<GROW)||late>100)goodNight()}}
 function goodNight(){if(bye)return;goTo('snow');tray();ex=null;hush();talks=[];floats=[];for(const p of held.values())if(p.b)p.b.held=false;held.clear();day.shut=1;late=0;
  bye={t:-1.6,from:null,x:spotForDino(),sang:0,said:0,end:SONG.length*LINE+LEAD};document.body.classList.add('bye');$('album').hidden=true;set.sky=3;if(set.w!=='snow')weather('snow',1);labels();scenery();save();lullaby(bye)}
 function sleepNow(){day.shut=1;bye={t:1e4,x:spotForDino(),sang:1,said:1,end:0};document.body.classList.add('bye');set.sky=3;labels();scenery()}
@@ -1231,6 +1365,7 @@ function skyFx(){
 }
 function drawUfo(){if(!ufo)return;const{x,y,t}=ufo;if(ufo.b||t<4){c.fillStyle='#d8ffb030';c.beginPath();c.moveTo(x-22,y+10);c.lineTo(x+22,y+10);c.lineTo(x+90,y+260);c.lineTo(x-90,y+260);c.fill()}c.fillStyle='#bfeaff';c.beginPath();c.arc(x,y-4,26,Math.PI,0);c.fill();c.fillStyle='#5fae4f';ell(x,y-13,8,9);c.fillStyle='#1c282f';ell(x-3,y-14,2,3);ell(x+3,y-14,2,3);c.fillStyle='#8ea3ad';ell(x,y,56,15);c.fillStyle='#6b818c';ell(x,y+4,44,9);for(let i=-2;i<=2;i++){c.fillStyle=(Math.floor(time*5)+i)%2?'#ffe06a':'#ff8a3c';ell(x+i*20,y+2,4,4)}}
 function draw(){
+ if(atHome()){drawHome();return}
  skyFx();c.clearRect(0,0,W,H);
  c.fillStyle=wk.biome==='candy'&&set.w==='snow'?'#fff':'#fff';c.globalAlpha=.9;c.beginPath();const dr=[];for(const f of flakes){if(f.d)dr.push(f);else{c.moveTo(f.x+f.r,f.y);c.arc(f.x,f.y,f.r,0,TAU)}}c.fill();
  if(dr.length){c.strokeStyle='#cfe8f5';c.globalAlpha=.65;c.lineWidth=2;c.lineCap='round';c.beginPath();for(const f of dr){c.moveTo(f.x,f.y);c.lineTo(f.x-gust*.025,f.y-10-f.r*4)}c.stroke()}c.globalAlpha=1;
@@ -1261,7 +1396,7 @@ function poke(x,y){
 }
 fx.addEventListener('pointerdown',e=>{
  if(e.button)return;e.preventDefault();audio();touched=time;if(bye){tapNight();return}try{fx.setPointerCapture(e.pointerId)}catch{}
- const x=e.clientX,y=e.clientY,p={x,y,x0:x,y0:y,t:performance.now(),b:null,ox:0,oy:0};held.set(e.pointerId,p);if(ex){p.pl=true;exTap(x,y);return}if(atLake()){p.btn=hitButton(x,y);if(p.btn)p.btn.classList.add('down');else{p.pl=true;if(!inR(panel.getBoundingClientRect(),x,y))lakeTap(x,y)}return}p.tray=trayB;if(trayB)tray();const hh=hud();if(hh&&x>hh.x-150*hh.s&&y>hh.y-115*hh.s&&y<hh.y+8*hh.s){p.pl=true;request();return}
+ const x=e.clientX,y=e.clientY,p={x,y,x0:x,y0:y,t:performance.now(),b:null,ox:0,oy:0};held.set(e.pointerId,p);if(ex){p.pl=true;exTap(x,y);return}if(set.place!=='snow'){p.btn=hitButton(x,y);if(p.btn)p.btn.classList.add('down');else{p.pl=true;if(!inR(panel.getBoundingClientRect(),x,y)){if(!panel.classList.contains('min'))foldMenu();else if(atLake())lakeTap(x,y);else homeTap(x,y)}}return}p.tray=trayB;if(trayB)tray();const hh=hud();if(hh&&x>hh.x-150*hh.s&&y>hh.y-115*hh.s&&y<hh.y+8*hh.s){p.pl=true;request();return}
  const sb=sayBtns().find(q=>Math.hypot(x-q.x,y-q.y)<BTN+7);if(sb){p.pl=true;readWhole(sb.r);return}if(pluck(x,y)){p.pl=true;return}if(crit&&Math.hypot(x-crit.x,y-crit.y+20)<48||star&&Math.hypot(x-star.x,y-star.y)<60){p.pl=true;poke(x,y);return}
  let b=hitBall(x,y);if(b&&base(b).done)b=base(b);if(b&&(b.held||base(b).held))return;
  p.btn=hitButton(x,y);
@@ -1270,7 +1405,7 @@ fx.addEventListener('pointerdown',e=>{
   if(s){b=ball(x,s.floor?clamp(y,top(s,x),gnd(s,x)-6):s.y-deep(s,x)*.5-9,9);b.s=s;p.sf=s}else{p.btn?.classList.add('down');p.air=!p.btn;return}}
  p.b=b;b.held=true;b.vx=b.vy=0;b.tx=x+p.ox;b.ty=y+p.oy;b.py=b.y;
 });
-fx.addEventListener('pointermove',e=>{const p=held.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;if(p.b){p.b.tx=p.x+p.ox;p.b.ty=p.y+p.oy}else if(!ex&&!atLake()&&(p.pl||p.air))pluck(p.x,p.y)});
+fx.addEventListener('pointermove',e=>{const p=held.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;if(p.b){p.b.tx=p.x+p.ox;p.b.ty=p.y+p.oy}else if(!ex&&set.place==='snow'&&(p.pl||p.air))pluck(p.x,p.y)});
 const press=(b,ms)=>b.id==='grown'&&ms<1100?msg('Потримай кнопку дві секунди.',4):b.click();
 function up(e){const p=held.get(e.pointerId);audio();if(!p)return;held.delete(e.pointerId);const ok=e.type==='pointerup',tap=ok&&Math.hypot(p.x-p.x0,p.y-p.y0)<12,ms=performance.now()-p.t,quick=tap&&ms<450,b=p.b;
  p.btn?.classList.remove('down');if(p.pl)return;
@@ -1294,7 +1429,7 @@ for(const t of['touchstart','touchmove','gesturestart','contextmenu'])fx.addEven
 /* ---------- sound ---------- */
 let ac,rg,ng,wg;
 function audio(){if(set.sound)return;try{if(navigator.audioSession)navigator.audioSession.type='playback';if(!ac){ac=new(window.AudioContext||webkitAudioContext)();const n=ac.sampleRate*2,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(Math.random()<.12?1:.25);
-  const s=ac.createBufferSource();s.buffer=bf;s.loop=true;const ch=(type,f,q)=>{const a=ac.createBiquadFilter(),v=ac.createGain();a.type=type;a.frequency.value=f;a.Q.value=q;v.gain.value=0;s.connect(a).connect(v).connect(ac.destination);v.f=a;return v};rg=ch('bandpass',1100,.7);ng=ch('highpass',2600,.3);wg=ch('bandpass',330,3);s.start()}if(ac.state!=='running')ac.resume();if(!hello){hello=1;setTimeout(()=>{if(atLake()){if(!L.busy&&talking<time)askFish()}else if(!ex&&!bye&&!school.done&&talking<time)recite(['_ДІНО','_ПОКОТИ'])},700)}}catch{}}
+  const s=ac.createBufferSource();s.buffer=bf;s.loop=true;const ch=(type,f,q)=>{const a=ac.createBiquadFilter(),v=ac.createGain();a.type=type;a.frequency.value=f;a.Q.value=q;v.gain.value=0;s.connect(a).connect(v).connect(ac.destination);v.f=a;return v};rg=ch('bandpass',1100,.7);ng=ch('highpass',2600,.3);wg=ch('bandpass',330,3);s.start()}if(ac.state!=='running')ac.resume();if(!hello){hello=1;setTimeout(()=>{if(atLake()){if(!L.busy&&talking<time)askFish()}else if(!atHome()&&!ex&&!bye&&!school.done&&talking<time)recite(['_ДІНО','_ПОКОТИ'])},700)}}catch{}}
 function noise(v){if(!rg)return;const t=ac.currentTime,m=set.sound?0:1;rg.gain.setTargetAtTime(m*Math.min(.16,v/3500),t,.05);ng.gain.setTargetAtTime(m*(set.w==='rain'?.07:0),t,.6);wg.gain.setTargetAtTime(m*(set.w==='blizzard'?.5+.25*Math.sin(time*.8):0),t,.6);wg.f.frequency.setTargetAtTime(330+130*Math.sin(time*.6),t,.4)}
 function tone(f,t,d,v,to){if(!ac||set.sound)return;const o=ac.createOscillator(),q=ac.createGain(),n=ac.currentTime+t;o.type='sine';o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);q.gain.setValueAtTime(.0001,n);q.gain.exponentialRampToValueAtTime(v,n+.01);q.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(q).connect(ac.destination);o.start(n);o.stop(n+d+.05)}
 const thud=()=>tone(150,0,.16,.22,60),whoosh=()=>tone(110,0,.5,.2,45),chime=k=>(k?[784,1047]:[523,659,784,1047]).forEach((f,i)=>tone(f,i*.09,.5,.1));
@@ -1317,7 +1452,7 @@ let mus=null;
 function playMusic(){if(!ac||ac.state!=='running')return;if(!mus)mus=Music(ac,ac.destination);const on=set.music&&!set.sound&&!bye;mus.gain.setTargetAtTime(on?(talking>time?.2:ex?.45:.75):0,ac.currentTime,talking>time?.12:.7);if(on)mus.tick(ac.currentTime+.5,set.sky===3)}
 
 /* ---------- menu, saving ---------- */
-function labels(){const b=(i,t)=>$(i).querySelector('b').textContent=t;panel.querySelector('h1').textContent=atLake()?'Риболовля':'Сніговий день';$('place').firstChild.textContent=atLake()?'Назад до сніговиків':'Риболовля';b('sky',TIMES[set.sky]);b('music',set.music?'Так':'Ні');b('world',set.world);b('book',Object.keys(found).length+' з '+FIND.length);b('sound',set.sound?'Ні':'Так');for(const e of document.querySelectorAll('#wx button')){const on=e.dataset.w===set.w;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)}}
+function labels(){const b=(i,t)=>$(i).querySelector('b').textContent=t;panel.querySelector('h1').textContent=atHome()?'Хата Крокодила':atLake()?'Риболовля':'Сніговий день';$('place').firstChild.textContent=atHome()?'Назад до риболовлі':atLake()?'Назад до сніговиків':'Риболовля';b('sky',TIMES[set.sky]);b('music',set.music?'Так':'Ні');b('world',set.world);b('book',Object.keys(found).length+' з '+FIND.length);b('sound',set.sound?'Ні':'Так');for(const e of document.querySelectorAll('#wx button')){const on=e.dataset.w===set.w;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)}}
 function travel(n){setWorld(n);balls=[];for(const p of held.values())p.b=null;clods=[];crit=null;ufo=null;ice=1;lights=true;rainbow=0;surf=[];age=0;grown=[];floats=[];fly=[];ex=null;tray();layout();labels();$('msg').textContent='Вітаю! Це '+n+'.';hold=time+3;if(wk.biome==='moon')find('moon');if(wk.biome==='candy')find('candy');save()}
 const newName=()=>{const[n,g]=pick(A2);return pick(A1)+g+' '+n};
 for(const e of document.querySelectorAll('#wx button'))e.onclick=()=>{const w=e.dataset.w;if(w===set.w){msg(tip(w),4);return}gate('weather',w,()=>weather(w))};
@@ -1326,7 +1461,7 @@ let ask=0,who=null;function calmDown(){clearTimeout(ask);ask=0;if(who){who.class
 function twice(e,t,fn){if(ask&&who===e){calmDown();fn();return}calmDown();who=e;e.was=e.firstChild.textContent;e.classList.add('ask');e.firstChild.textContent=t;const b=e.querySelector('b');if(b)b.textContent='';ask=setTimeout(calmDown,3000)}
 $('world').onclick=()=>{const go=()=>gate('world','world',()=>travel(newName()),{kind:'pic'});balls.length?twice($('world'),'Ще раз, щоб піти звідси',go):go()};
 $('fresh').onclick=()=>twice($('fresh'),'Ще раз',()=>travel(set.world));
-$('place').onclick=()=>goTo(atLake()?'snow':'lake');
+$('place').onclick=()=>goTo(atLake()?'snow':'lake');$('hut').onclick=()=>{foldMenu();carry()};
 $('music').onclick=()=>{set.music^=1;audio();labels();save()};
 $('sound').onclick=()=>{set.sound^=1;if(!set.sound)audio();labels();save()};
 $('hide').onclick=()=>{const m=panel.classList.toggle('min');$('hide').textContent=m?'Меню':'Сховати';if(m)surf.filter(s=>/^r/.test(s.id)).forEach(s=>shed(s,1));layout()};
@@ -1352,7 +1487,7 @@ $('tasks').onclick=()=>{set.tasks^=1;if(atLake()&&!L.busy){for(const f of L.fish
    The stage comes from results, never from the level a grown-up may have picked by hand. */
 const SYL1=TEACH[1],SYL2=TEACH[2],SYLS=[...SYL1,...SYL2],ENOUGH=20;
 const STAGES=[['Початок','Знайомиться зі складами. Стійко засвоєних складів ще немає.'],['Перші склади','Уже впевнено впізнає або складає частину перших складів.'],['Більшість складів','Перші склади засвоєно, триває робота над рештою.'],['Склади й слова','Більшість складів засвоєно, короткі слова читає з першого разу.']];
-function facts(){const log=school.log,A=Object.entries(log),n=A.reduce((s,[,g])=>s+g.n,0),ok=A.reduce((s,[,g])=>s+g.ok,0),W_=A.filter(([t])=>PIC[t]),wn=W_.reduce((s,[,g])=>s+g.n,0),wok=W_.reduce((s,[,g])=>s+g.ok,0);
+function facts(){const log=school.log,A=Object.entries(log),n=A.reduce((s,[,g])=>s+g.n,0),ok=A.reduce((s,[,g])=>s+g.ok,0),W_=A.filter(([t])=>PIC[t]||GOODS.includes(t)),wn=W_.reduce((s,[,g])=>s+g.n,0),wok=W_.reduce((s,[,g])=>s+g.ok,0);
  const known=SYLS.filter(learnt),firm=SYLS.filter(s=>!learnt(s)&&days(s).length),learning=SYLS.filter(s=>log[s]&&!learnt(s)&&!days(s).length),fresh=SYLS.filter(s=>!log[s]&&!learnt(s));
  const k1=known.filter(s=>SYL1.includes(s)).length,two=SYL2.some(s=>log[s]);
  const mixups=A.flatMap(([s,g])=>Object.entries(g.c||{}).map(([t,q])=>[s,t,q])).sort((a,b)=>b[2]-a[2]);
@@ -1387,7 +1522,7 @@ function pdf(pages){const enc=new TextEncoder(),out=[],at=[];let len=0;const put
  pages.forEach((e,i)=>{const k=3+i*3,j=Uint8Array.from(atob(e.toDataURL('image/jpeg',.9).split(',')[1]),q=>q.charCodeAt(0)),s='q 595 0 0 842 0 0 cm /I Do Q';obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${k+2} 0 R>>>>/Contents ${k+1} 0 R>>`);obj(k+1,`<</Length ${s.length}>>stream\n${s}\nendstream`);obj(k+2,`<</Type/XObject/Subtype/Image/Width ${e.width}/Height ${e.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream')});
  const x=len,m=3+n*3;put(`xref\n0 ${m}\n0000000000 65535 f \n`);for(let i=1;i<m;i++)put(String(at[i]).padStart(10,'0')+' 00000 n \n');put(`trailer<</Size ${m}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}
 function records(){const q=v=>`"${String(v).replace(/"/g,'""')}"`,L_=Object.entries(school.log).sort(([a],[b])=>a.localeCompare(b,'uk'));
- return new Blob(['\ufeff'+[['Склад або слово','Вид','Вправ','З першого разу','Відсоток','Стан','Дні з успіхом','Плутає з'],...L_.map(([s,g])=>[s,PIC[s]?'слово':'склад',g.n,g.ok,Math.round(g.ok/g.n*100),learnt(s)?'засвоєно':days(s).length?`${days(s).length} з 3 днів`:'нове',days(s).join(' '),Object.entries(g.c||{}).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${t} (${n})`).join(' ')]),[],['День','Вправ','З першого разу','Засвоєно складів'],...facts().hist.map(([d,h])=>[d,h.n,h.ok,h.k])].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'})}
+ return new Blob(['\ufeff'+[['Склад або слово','Вид','Вправ','З першого разу','Відсоток','Стан','Дні з успіхом','Плутає з'],...L_.map(([s,g])=>[s,PIC[s]||GOODS.includes(s)?'слово':'склад',g.n,g.ok,Math.round(g.ok/g.n*100),learnt(s)?'засвоєно':days(s).length?`${days(s).length} з 3 днів`:'нове',days(s).join(' '),Object.entries(g.c||{}).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${t} (${n})`).join(' ')]),[],['День','Вправ','З першого разу','Засвоєно складів'],...facts().hist.map(([d,h])=>[d,h.n,h.ok,h.k])].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'})}
 /* a phone or tablet offers its share sheet (save, print, send); a computer downloads */
 async function hand(blob,name){const file=new File([blob],name,{type:blob.type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
@@ -1396,12 +1531,13 @@ $('csv').onclick=()=>hand(records(),`snihovyi-den-zapysy-${today()}.csv`);
 $('forget').onclick=()=>twice($('forget'),'Торкнись ще раз, щоб стерти',()=>{school=newSchool();adults();save()});
 $('go').onsubmit=e=>{e.preventDefault();const n=$('wname').value.trim();if(n){$('wname').blur();shut();travel(n)}};
 const KEY='snow-day-4';
-const state=()=>({day:{...day},lake:{...lk},swap:{...swap},W,H,plan,school,words,mine,grown:grown.map(g=>({w:g.w,u:g.u})),set:{...set},built,found,ice,at:Date.now(),snow:F?[...F.h].filter((_,i)=>i%6===0).map(Math.round):[],lost:lost.map(l=>l.got),balls:balls.filter(b=>!b.up).map((b,i,a)=>({x:b.x,y:b.y,r:b.r,a:b.a,seed:b.seed,done:b.done,look:b.look,wet:b.wet,ice:b.ice,life:b.life,umb:b.umb,kind:b.kind,ch:b.ch,own:b.own,mute:b.mute,nx:a.indexOf(b.nx),name:b.name,on:a.indexOf(b.on)}))});
+const state=()=>({day:{...day},lake:{...lk},home:{jar:{...hm.jar},pail:hm.pail,got:{...hm.got},wish:hm.wish},swap:{...swap},W,H,plan,school,words,mine,grown:grown.map(g=>({w:g.w,u:g.u})),set:{...set},built,found,ice,at:Date.now(),snow:F?[...F.h].filter((_,i)=>i%6===0).map(Math.round):[],lost:lost.map(l=>l.got),balls:balls.filter(b=>!b.up).map((b,i,a)=>({x:b.x,y:b.y,r:b.r,a:b.a,seed:b.seed,done:b.done,look:b.look,wet:b.wet,ice:b.ice,life:b.life,umb:b.umb,kind:b.kind,ch:b.ch,own:b.own,mute:b.mute,nx:a.indexOf(b.nx),name:b.name,on:a.indexOf(b.on)}))});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}}
 setInterval(save,5000);
 function start(d){
  if(!d?.balls)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(d?.set){for(const k in set)if(k in d.set)set[k]=d.set[k];if(!TIP[set.w])set.w='snow';set.often=clamp(set.often|0,0,2);if(!LIMITS.includes(set.limit))set.limit=15;set.sky=clamp(set.sky|0,0,3);if(set.place!=='lake')set.place='snow';for(const k in lk)lk[k]=Math.max(0,Math.floor(+d.lake?.[k]||0));if(TIP[d.swap?.w])swap={w:d.swap.w,ice:clamp(+d.swap.ice||0,0,1)};built=+d.built||0;found=d.found||{};ice=+d.ice||0}
+ if(d?.set){for(const k in set)if(k in d.set)set[k]=d.set[k];if(!TIP[set.w])set.w='snow';set.often=clamp(set.often|0,0,2);if(!LIMITS.includes(set.limit))set.limit=15;set.sky=clamp(set.sky|0,0,3);if(set.place==='home')set.place='lake';if(set.place!=='lake')set.place='snow';for(const k in lk)lk[k]=Math.max(0,Math.floor(+d.lake?.[k]||0));if(TIP[d.swap?.w])swap={w:d.swap.w,ice:clamp(+d.swap.ice||0,0,1)};built=+d.built||0;found=d.found||{};ice=+d.ice||0}
+ if(d?.home){const q=d.home;for(const k in q.jar||{})if(k.length===1&&ABC.includes(k))hm.jar[k]=clamp(Math.floor(+q.jar[k]||0),0,99);stow(String(q.pail||''));for(const w of GOODS)if(q.got?.[w])hm.got[w]=clamp(Math.floor(+q.got[w]||0),1,3);if(GOODS.includes(q.wish))hm.wish=q.wish}
  if(d?.school){const q=d.school,nn=v=>Math.max(0,+v||0);school.lvl=clamp(q.lvl|0,1,3);for(const k of['n','plans','done','gap','run'])school[k]=nn(q[k]);school.left=q.left===undefined?2:Math.min(14,nn(q.left));const good=/^[А-ЯІЇЄҐ’]{1,10}$/;for(const k in q.m||{})if(good.test(k))school.m[k]=Math.min(5,nn(q.m[k]));if(good.test(q.again))school.again=q.again;for(const k in q.days||{})if(good.test(k)&&Array.isArray(q.days[k]))school.days[k]=[...new Set(q.days[k].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)))].slice(0,3);for(const k of Object.keys(q.hist||{}).sort().slice(-400))if(/^\d{4}-\d\d-\d\d$/.test(k)){const h=q.hist[k]||{};school.hist[k]={n:Math.max(1,nn(h.n)),ok:nn(h.ok),k:nn(h.k)}}for(const k in q.log||{})if(good.test(k)){const g=q.log[k];school.log[k]={n:Math.max(1,nn(g.n)),ok:nn(g.ok),c:Object.fromEntries(Object.entries(g.c||{}).filter(([t])=>good.test(t)).map(([t,n])=>[t,nn(n)]))}}}
  if(okPlan(d?.plan))plan=d.plan;for(const w in d?.words||{})if(PIC[w])words[w]=1;for(const w in d?.mine||{})if(/^[А-ЯІЇЄҐ’]{3,10}$/.test(w))mine[w]=1;grown=(d?.grown||[]).filter(g=>PIC[g.w]).map(g=>({w:g.w,u:clamp(+g.u||.5,0,1),t:GROW+1,hop:0}));
  setWorld(String(set.world||newName()));dress();
