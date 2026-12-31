@@ -403,7 +403,7 @@ let set={w:'snow',sky:2,sound:0,music:1,tasks:1,often:1,limit:15,abc:1,world:'',
 let last=0,time=0,gust=0,built=0,ice=1,wetMenu=0,age=0,phase=80,skyT=100,nextCrit=14,ufo=null,star=null,nextStar=12,rainbow=0,dance=0,wink=0,visit=0,lights=true,flash=0,orb={x:0,y:0,r:1},house=null,beam=null,pond={a:0,b:0,y:0},lost=[],found={},wk={},R0=null;
 
 /* ---------- discoveries ---------- */
-const FIND=[['first','Перший друг','Постав одну на одну три кулі.'],['trio','Хор','Двоє вже компанія. А троє – хор.'],['umb','Сухий-сухісінький','Під дощем торкнись сніговика.'],['melt','Лише капелюх','А якщо під дощем ніхто не допоможе?'],['back','Знову тут','Нехай на самотній капелюх піде сніг.'],['ice','Крижана скульптура','Намочи його, а тоді зміни погоду на мороз.'],['hatch','На волю','Торкайся скульптури, доки не трісне.'],['skate','Фігурист','Постав сніговика на замерзлий ставок.'],['swim','Рятувальний круг','Той самий ставок, але тепліший день.'],['bunny','Сніговий зайчик','Склади три зовсім маленькі кулі.'],['hand','Догори дриґом','Найменша внизу, найбільша вгорі.'],['king','Крижаний король','Збудуй його із замерзлою кулею.'],['icicle','Музика бурульок','Проведи пальцем по тому, що звисає з меню.'],['orb','Давній друг у небі','Там угорі хтось боїться лоскоту.'],['home','Хтось удома','Постукай в будинок.'],['star','Загадай бажання','Ясної ночі дивися в небо. І не барися.'],['bow','Після дощу','Сонце одразу після дощу.'],['aur','Північне сяйво','Мороз уночі.'],['bury','Замело','Довго-довго не чіпай снігу.'],['lost','Загублені речі','Копай до землі. Там сховано три речі.'],['hare','Заєць','Приходить, коли тихо падає сніг.'],['peng','Пінгвін','Любить міцний мороз.'],['frog','Жаба','Любить дощовий день.'],['ufo','Що злетіло вгору','Закинь кулю аж за край неба.'],['hit','Просто в ціль','Кинь сніжку в сніговика.'],['syl','Дві половинки','Підкоти голосну справа до приголосної.'],['word','Щось виросло','Склади слово, яке просить Діно.'],['words','Цілий сад','Вирости усі десять коротких слів.'],['row','Довгий ряд','Склади поруч чотири кулі.'],['own','Моє слово','Вибери літери, склади ряд і прочитай його.'],['grand','Великий урожай','Вирости слово з чотирьох або більше літер. Їх десять.'],['dino','Помічник Діно','Виконай десять завдань.'],['moon','Маленький крок','Вируш у світ, що зветься «місяць».'],['candy','Ласунчик','Вируш у світ, що зветься «цукерка».'],['fish','Перший улов','Злови рибку, яку просить Діно.'],['hole','Ополонка','Злови рибку в замерзлому озері.'],['lamp','Нічна риболовля','Злови рибку, коли на озері ніч.'],['gold','Золота рибка','Лови далі. Вона припливає рідко.'],['chest','Скриня з дна','Наповни відро рибками.'],['boot','Оце так риба!','Закинь вудку туди, де нікого немає.'],['duck','Качка','Плаває озером, доки немає криги. Торкнись її.'],['pier','Справжня пристань','Знайди всі шість скарбів.'],['hut','У гостях','Зайди до хати Крокодила.'],['trade','Перша обнова','Обміняй літери на річ для хати.'],['cosy','Затишна хата','Здобудь для хати вісім речей.'],['full','Повна хата','Здобудь усі сімнадцять речей.']];
+const FIND=[['first','Перший друг','Постав одну на одну три кулі.'],['trio','Хор','Двоє вже компанія. А троє – хор.'],['umb','Сухий-сухісінький','Під дощем торкнись сніговика.'],['melt','Лише капелюх','А якщо під дощем ніхто не допоможе?'],['back','Знову тут','Нехай на самотній капелюх піде сніг.'],['ice','Крижана скульптура','Намочи його, а тоді зміни погоду на мороз.'],['hatch','На волю','Торкайся скульптури, доки не трісне.'],['skate','Фігурист','Постав сніговика на замерзлий ставок.'],['swim','Рятувальний круг','Той самий ставок, але тепліший день.'],['bunny','Сніговий зайчик','Склади три зовсім маленькі кулі.'],['hand','Догори дриґом','Найменша внизу, найбільша вгорі.'],['king','Крижаний король','Збудуй його із замерзлою кулею.'],['icicle','Музика бурульок','Проведи пальцем по тому, що звисає з меню.'],['orb','Давній друг у небі','Там угорі хтось боїться лоскоту.'],['home','Хтось удома','Постукай в будинок.'],['star','Загадай бажання','Ясної ночі дивися в небо. І не барися.'],['bow','Після дощу','Сонце одразу після дощу.'],['aur','Північне сяйво','Мороз уночі.'],['bury','Замело','Довго-довго не чіпай снігу.'],['lost','Загублені речі','Копай до землі. Там сховано три речі.'],['hare','Заєць','Приходить, коли тихо падає сніг.'],['peng','Пінгвін','Любить міцний мороз.'],['frog','Жаба','Любить дощовий день.'],['ufo','Що злетіло вгору','Закинь кулю аж за край неба.'],['hit','Просто в ціль','Кинь сніжку в сніговика.'],['syl','Дві половинки','Підкоти голосну справа до приголосної.'],['word','Щось виросло','Склади слово, яке просить Діно.'],['words','Цілий сад','Вирости усі десять коротких слів.'],['row','Довгий ряд','Склади поруч чотири кулі.'],['own','Моє слово','Вибери літери, склади ряд і прочитай його.'],['grand','Великий урожай','Вирости слово з чотирьох або більше літер. Їх десять.'],['dino','Помічник Діно','Виконай десять завдань.'],['moon','Маленький крок','Вируш у світ, що зветься «місяць».'],['candy','Ласунчик','Вируш у світ, що зветься «цукерка».'],['fish','Перший улов','Злови рибку, яку просить Діно.'],['hole','Ополонка','Злови рибку в замерзлому озері.'],['lamp','Нічна риболовля','Злови рибку, коли на озері ніч.'],['gold','Золота рибка','Лови далі. Вона припливає рідко.'],['chest','Скриня з дна','Наповни відро рибками.'],['boot','Оце так риба!','Закинь вудку туди, де нікого немає.'],['duck','Качка','Плаває озером, доки немає криги. Торкнись її.'],['pier','Справжня пристань','Знайди всі шість скарбів.'],['hut','У гостях','Зайди до хати Крокодила.'],['trade','Перша обнова','Обміняй літери на річ для хати.'],['cosy','Затишна хата','Здобудь для хати вісім речей.'],['full','Повна хата','Здобудь усі сімнадцять речей.'],['eat','Смачний обід','Погодуй Крокодила зловленою рибкою.'],['feast','Ситий Крокодил','Погодуй Крокодила п’ятьма рибками.']];
 function find(id){if(found[id])return;found[id]=1;const f=FIND.find(f=>f[0]===id);msg('Відкриття: '+f[1]+'!',6);[659,784,988,1319].forEach((q,i)=>tone(q,.25+i*.08,.45,.08));labels();save()}
 function album(){$('list').innerHTML=FIND.map(f=>`<li class="${found[f[0]]?'got':''}"><b>${found[f[0]]?f[1]:'Ще не знайдено'}</b>${f[2]}</li>`).join('');$('wl').textContent=Object.keys(words).join(' ');$('ml').textContent=Object.keys(mine).join(' ');$('ah').textContent=`Відкрито ${Object.keys(found).length} з ${FIND.length}`}
 let hold=0;function msg(t,s=0){if(!s&&hold>time)return;if(s)hold=time+s;$('msg').textContent=t}
@@ -940,8 +940,9 @@ const atLake=()=>set.place==='lake',FULL=5,GEMS=['капітанський ка�
 const LTIP={snow:'Тихо падає сніг. Рибки підпливли ближче.',blizzard:'Завія! На озері хвилі.',rain:'Дощ стукає по воді.',freeze:'Озеро замерзає. Постукай по кризі в будь-якому місці, щоб зробити ополонку.',sun:'Сонце! Крига тане й пливуть крижинки.'};
 const LNEXT={snow:['freeze','rain','sun'],blizzard:['freeze','snow'],rain:['sun','freeze'],freeze:['sun','snow'],sun:['rain','snow','blizzard']};
 const FISHC=['#ff9d3c','#e4675a','#5fb8e0','#9a7fd8','#4fb89a','#f2b632','#e87aa6'],WATER=[['#6fb0c4','#27607e'],['#58b7d8','#1f658c'],['#4d93ad','#1b4f6d'],['#245a78','#0c2a40']];
-const newLake=()=>({fish:[],task:null,hook:null,holes:[],floes:[],ripples:[],waves:[],bubbles:[],kelp:[],minnow:null,minnowT:5,wasIce:0,activeHole:null,n:0,last:'',busy:0,wait:.8,nag:-9,happy:0,hop:0,junkT:0,lay:'',hadEx:0});
-let L=newLake(),lk={total:0,bucket:0,box:0,gems:0,since:0,turns:0,gold:0},swap={w:'snow',ice:0},wasMin=false;
+const newLake=()=>({fish:[],task:null,hook:null,holes:[],floes:[],ripples:[],waves:[],bubbles:[],kelp:[],minnow:null,minnowT:5,wasIce:0,activeHole:null,n:0,last:'',busy:0,wait:.8,nag:-9,happy:0,hop:0,junkT:0,lay:'',hadEx:0,feed:null});
+let L=newLake(),lk={total:0,bucket:0,box:0,gems:0,since:0,turns:0,gold:0,fed:0},lkCatch=[],swap={w:'snow',ice:0},wasMin=false;
+const MAXCATCH=12,keepFish=(t,f)=>{if(!t||typeof t!=='string')return;lkCatch.push({t,col:f?.col||pick(FISHC),fin:(f?.fin??0)%3,gold:f?.gold?1:0});if(lkCatch.length>MAXCATCH)lkCatch.shift()};
 function pier(){const s=clamp(Math.min(W/560,H/620),.55,1.25),y=Math.round(H*(H<500?.56:.5)),w=Math.min(190*s,W*.36);return{s,y,w,x:w-34*s,tip:{x:w+72*s,y:y-128*s},bx:Math.max(24*s,w-150*s),chest:Math.min(W-60*s,W*.84)}}
 function wave(x){if(calm||iced())return 0;let v=Math.sin(x*.02+time*1.6)*{snow:2,blizzard:8,rain:3,freeze:1,sun:2}[set.w]+Math.sin(x*.047-time*2.1)*{snow:1,blizzard:4,rain:2,freeze:0,sun:1}[set.w];for(const q of L.waves){const d=Math.abs(x-q.x),age=time-q.t;if(d<180&&age<1.8)v+=Math.sin(d*.06-age*10)*q.amp*Math.exp(-age*2.2-d*.012)}return v}
 const holeX=h=>{const P=pier();return clamp(h.u*W,P.w+32*P.s,W-38*P.s)};
@@ -998,8 +999,8 @@ function bite(f){const T=L.task;if(!T||!L.fish.includes(f)){L.busy=0;return}tone
  if(T.kind==='find'?f.t!==T.s:T.kind==='word'&&f.t!==T.U[T.got.length]){f.still=0;f.shy=time;puff(f.x,f.y,8,'#d9f2fb');run([restHook()],null);slipped(f.t);return}
  f.st='hook';if(T.kind==='find'&&lk.total-lk.gold>=9){f.gold=1;lk.gold=lk.total+1}reel(()=>landed(f))}
 function landed(f){const T=L.task,M=L;if(!T)return;run([restHook()],null);
- if(T.kind==='free'){stow(f.t);save();recite([f.t]);inBucket(f,()=>{M.fish.forEach(q=>q.st==='swim'&&leave(q));filled(M).then(()=>{if(L===M){M.task=null;M.busy=0;M.wait=.5}})});return}
- if(T.kind==='find'){inBucket(f);won();return}
+ if(T.kind==='free'){stow(f.t);keepFish(f.t,f);save();recite([f.t]);inBucket(f,()=>{M.fish.forEach(q=>q.st==='swim'&&leave(q));filled(M).then(()=>{if(L===M){M.task=null;M.busy=0;M.wait=.5}})});return}
+ if(T.kind==='find'){inBucket(f);won(f);return}
  const k=T.got.length,p=slot(k);T.got.push(f);toss(f,p.x,p.y,p.r,()=>{f.st='slot';f.slot=k;tone(k?523:392,0,.25,.08);
   if(T.got.length<T.U.length){M.busy=0;return}
   const t=T.got.map(q=>q.t).join('');setTimeout(()=>{if(L!==M||M.task!==T)return;if(t===T.s)won();else{for(const q of T.got)back(q);T.got=[];slipped(t)}},550)})}
@@ -1010,7 +1011,7 @@ async function slipped(t){const M=L,T=M.task,live=()=>L===M&&M.task===T;T.miss++
  if(T.miss>1){T.model=time;await both([T.s],2400);if(!live())return;T.model=0;
   const need=T.U.slice(T.got.length),S=M.fish.filter(f=>f.st==='swim'),keep=[];for(const u of need){const f=S.find(f=>f.t===u&&!keep.includes(f));if(f)keep.push(f)}const one=S.find(f=>!keep.includes(f)&&!need.includes(f.t));for(const f of S)if(!keep.includes(f)&&f!==one)leave(f)}
  rehome();if(T.miss>1&&!ex)askFish();M.busy=0}
-async function won(){const M=L,T=M.task;T.won=time;M.busy=1;stow(T.s);if(!T.scored){T.scored=1;credit(T.s,true)}school.run=T.bad?0:school.run+1;school.again=T.slip||(PIC[school.again]?school.again:'');school.left=Math.max(school.left,2);school.done++;if(school.done>=10)find('dino');
+async function won(caught){const M=L,T=M.task;T.won=time;M.busy=1;stow(T.s);keepFish(T.s,caught||T.got[0]);if(!T.scored){T.scored=1;credit(T.s,true)}school.run=T.bad?0:school.run+1;school.again=T.slip||(PIC[school.again]?school.again:'');school.left=Math.max(school.left,2);school.done++;if(school.done>=10)find('dino');
  save();M.happy=time+2;M.hop=1;chime(1);find('fish');if(iced())find('hole');if(set.sky===3)find('lamp');if(M.fish.some(f=>f.gold))find('gold');
  for(const f of M.fish)if(f.st==='swim')leave(f);const P=pier();if(T.kind!=='find'){const p=slot(0),q=slot(T.U.length-1);float(T.kind==='word'?syll(T.s).join('-'):T.s,(p.x+q.x)/2,p.y-p.r-10,3)}
  await Promise.race([Promise.all([recite(T.kind==='find'?[pick(PRAISE),T.s]:[T.s,pick(PRAISE)]),nap(1100)]),nap(3800)]);if(L!==M)return;
@@ -1026,11 +1027,11 @@ function openBox(){if(!lk.box||ex)return;gate('chest','chest',()=>{const P=pier(
 function castEmpty(x,y){if(shutIn()||time<L.junkT){puff(x,y,5,'#d9f2fb');spawnBubble(x,y,rnd(4,7));addRipple(x,34,4);tone(500,0,.12,.03,700);return}
  const M=L,P=pier(),ex_=entryX(x);if(M.hook)M.hook.ex=ex_;M.junkT=time+14;M.busy=1;addRipple(ex_,38,5);run([[ex_,P.y+10],[x,y]],()=>{const k=found.boot?pick([-1,0,1,4]):1;M.hook.junk=k;reel(()=>{if(k<0)msg('Це просто водорості.',4);else{msg(`Оце так риба! ${THINGS[k][0][0].toUpperCase()+THINGS[k][0].slice(1)}.`,5);if(k===1)find('boot')}tone(392,0,.2,.08,523);setTimeout(()=>{if(L===M&&M.hook.junk===k){puff(M.hook.x,M.hook.y+16,10);M.hook.junk=null;M.busy=0;run([restHook()],null)}},1300)})})}
 
-function lakeTap(x,y){const M=L,P=pier(),h=hud();if(h&&x>h.x-150*h.s&&y>h.y-115*h.s&&y<h.y+8*h.s){if(!M.busy)askFish();return}
+function lakeTap(x,y){const M=L,P=pier(),h=hud();if(M.feed){feedTap(x,y);return}if(h&&x>h.x-150*h.s&&y>h.y-115*h.s&&y<h.y+8*h.s){if(!M.busy)askFish();return}
  if(star&&Math.hypot(x-star.x,y-star.y)<60||crit&&Math.hypot(x-crit.x,y-crit.y+16)<44){poke(x,y);return}
- const hb=hutBtn();if(M.walk)return;if(hb&&Math.hypot(x-hb.x,y-hb.y)<hb.r+8||Math.abs(x-P.bx)<27*P.s&&y>P.y-62*P.s&&y<P.y-8*P.s){carry();return}
+ const hb=hutBtn(),fb=feedBtn();if(M.walk)return;if(fb&&Math.hypot(x-fb.x,y-fb.y)<fb.r+8){if(!M.busy&&!M.hook.path.length)startFeed();return}if(hb&&Math.hypot(x-hb.x,y-hb.y)<hb.r+8||Math.abs(x-P.bx)<27*P.s&&y>P.y-62*P.s&&y<P.y-8*P.s){carry();return}
  if(lk.box&&!M.busy&&Math.hypot(x-P.chest,y-P.y+14*P.s)<54*P.s){openBox();return}
- if(x<P.w+44*P.s&&y>P.y-140*P.s&&y<P.y){M.hop=1;M.happy=time+1;tone(220,0,.15,.12,330);tone(330,.12,.2,.1,247);return}
+ if(x<P.w+44*P.s&&y>P.y-140*P.s&&y<P.y){if(lkCatch.length&&!M.busy&&!M.hook.path.length){startFeed();return}M.hop=1;M.happy=time+1;tone(220,0,.15,.12,330);tone(330,.12,.2,.1,247);if(!lkCatch.length)msg('Крокодил зголоднів! Злови рибку, щоб його погодувати.',4);return}
  /* interactive ice anywhere across the lake */
  if(iced()&&Math.abs(y-P.y)<46&&x>P.w+10*P.s){tapIce(x);return}
  /* interactive drifting ice floes */
@@ -1086,10 +1087,11 @@ function lakeStep(dt){const w=set.w,P=pier(),M=L;ice=clamp(ice+dt*{snow:0,blizza
   else if(f.st==='leave'){f.x+=f.dir*W*.75*dt;if(f.x<-140||f.x>W+140)M.fish.splice(M.fish.indexOf(f),1)}
   else if(f.st==='slot'&&M.task){const p=slot(f.slot);f.x=p.x;f.y=p.y;f.r=p.r}
   else if(f.st==='air'){f.k=Math.min(1,f.k+dt*1.7);const k=f.k,[x,y,r]=f.to;f.x=f.fx+(x-f.fx)*k;f.y=f.fy+(y-f.fy)*k-Math.sin(k*Math.PI)*70*P.s;f.r=f.fr+(r-f.fr)*k;f.dir=x>f.fx?1:-1;if(k===1){const t=f.then;f.then=null;t?.()}}}
- if(ex)M.hadEx=1;else if(M.hadEx){M.hadEx=0;if(M.task&&!M.busy)setTimeout(()=>{if(L===M&&!ex&&!M.busy&&talking<time)askFish()},900)}
- if(M.want&&!M.busy&&!ex&&!M.hook.path.length){M.want=0;M.busy=1;M.walk=.001;hush();for(const f of M.fish)if(f.st==='swim')leave(f);M.task=null;msg('Крокодил несе відро до хати.',4)}
+ if(M.feed){const e=M.feed,b=feedBox();e.tiles.forEach((t,i)=>{const[x,y]=t.slot<0?b.home(i):b.slot(t.slot),r=t.slot<0?b.r:b.sr,k=t.x===undefined?1:Math.min(1,dt*14);if(k===1)Object.assign(t,{x,y,r});else{t.x+=(x-t.x)*k;t.y+=(y-t.y)*k;t.r+=(r-t.r)*k}});if(e.won){e.chomp=Math.min(1,e.chomp+dt*1.15);if(!e.bit&&e.chomp>=.45){e.bit=1;const[cx,cy,cs]=b.croc;puff(cx+44*cs,cy-26*cs,22,'#ffe9a8');[180,140,220].forEach((f,i)=>tone(f,i*.06,.09,.16,f*.55));chime(1)}}}
+ if(ex)M.hadEx=1;else if(M.hadEx){M.hadEx=0;if(M.task&&!M.busy&&!M.feed)setTimeout(()=>{if(L===M&&!ex&&!M.busy&&!M.feed&&talking<time)askFish()},900)}
+ if(M.want&&!M.busy&&!M.feed&&!ex&&!M.hook.path.length){M.want=0;M.busy=1;M.walk=.001;hush();for(const f of M.fish)if(f.st==='swim')leave(f);M.task=null;msg('Крокодил несе відро до хати.',4)}
  if(M.walk&&!ex&&(M.walk+=dt)>1.500){goTo('home');return}
- if(!M.task&&!M.busy&&!ex&&(M.wait-=dt)<0)fishTask();
+ if(!M.task&&!M.busy&&!M.feed&&!ex&&(M.wait-=dt)<0)fishTask();
  noise(0);playMusic()}
 
 /* ---------- drawing the lake ---------- */
@@ -1149,7 +1151,7 @@ function drawLake(){const P=pier(),s=P.s,y0=P.y,fz=iced(),N=set.sky===3,[a,b]=WA
  if(g>4){const x=P.x-34*s;c.strokeStyle='#4a3527';c.lineWidth=5*s;c.beginPath();c.moveTo(x,y0);c.lineTo(x,y0-168*s);c.stroke();for(let i=0;i<4;i++){c.fillStyle=i%2?'#fff':'#e4574a';c.beginPath();c.moveTo(x,y0-184*s);c.quadraticCurveTo(x+(i-2)*34*s,y0-178*s,x+(i-2)*36*s,y0-146*s);c.lineTo(x+(i-1)*36*s,y0-146*s);c.quadraticCurveTo(x+(i-1)*34*s,y0-178*s,x,y0-184*s);c.fill()}}
  if(g>5){c.fillStyle='#ff9d3c';c.beginPath();const x=P.w*.4,y=y0+8*s;for(let i=0;i<10;i++){const r=(i%2?5:12)*s,t=i*TAU/10-Math.PI/2;c.lineTo(x+Math.cos(t)*r,y+Math.sin(t)*r)}c.fill()}
  c.restore();if(M.walk)crocUp(P.x-(P.x+110*s)*M.walk/1.500,y0-14*s,s,{walk:1,bucket:1,dir:-1});else croc({...P,y:y0-14*s});
- if(!M.walk){const x=P.bx,y=y0-15*s;for(let i=0;i<Math.min(lk.bucket,FULL);i++){const u=(i-(Math.min(lk.bucket,FULL)-1)/2)*8*s;c.save();c.translate(x+u,y-30*s);c.rotate(u*.02/s);c.fillStyle=FISHC[i];c.beginPath();c.moveTo(0,4*s);c.lineTo(-7*s,-16*s);c.quadraticCurveTo(0,-9*s,7*s,-16*s);c.fill();c.restore()}
+ if(!M.walk){const x=P.bx,y=y0-15*s,bt=Math.min(Math.max(lk.bucket,lkCatch.length),FULL);for(let i=0;i<bt;i++){const u=(i-(bt-1)/2)*8*s;c.save();c.translate(x+u,y-30*s);c.rotate(u*.02/s);c.fillStyle=(lkCatch[i]?.col)||FISHC[i];c.beginPath();c.moveTo(0,4*s);c.lineTo(-7*s,-16*s);c.quadraticCurveTo(0,-9*s,7*s,-16*s);c.fill();c.restore()}
   c.fillStyle='#8ea3ad';c.beginPath();c.moveTo(x-23*s,y-34*s);c.lineTo(x+23*s,y-34*s);c.lineTo(x+17*s,y);c.lineTo(x-17*s,y);c.fill();c.fillStyle='#b7c7cf';c.beginPath();c.roundRect(x-25*s,y-38*s,50*s,7*s,3*s);c.fill()}
  if(h&&!M.walk){const lx=h.ex||P.tip.x;c.strokeStyle='#eef7fb';c.lineWidth=1.8;c.beginPath();c.moveTo(P.tip.x,P.tip.y-14*s-(calm?0:Math.sin(M.hop*Math.PI)*12*s)+14*s);if(h.y>y0){c.lineTo(lx,y0);c.lineTo(h.x,h.y)}else c.lineTo(h.x,h.y);c.stroke();
   const idle=!h.path.length&&!M.busy&&!shutIn();if(idle){c.fillStyle='#fff';ell(h.x,h.y-8*s,7*s,9*s);c.fillStyle='#e4574a';c.beginPath();c.ellipse(h.x,h.y-8*s,7*s,9*s,0,Math.PI,0);c.fill()}
@@ -1157,7 +1159,68 @@ function drawLake(){const P=pier(),s=P.s,y0=P.y,fz=iced(),N=set.sky===3,[a,b]=WA
   if(h.junk!=null){if(h.junk<0){c.strokeStyle='#3f9a68';c.lineWidth=6*s;c.beginPath();for(const k of[-9,0,9]){c.moveTo(h.x,h.y);c.quadraticCurveTo(h.x+k*2,h.y+16*s,h.x+k*s,h.y+34*s)}c.stroke()}else{c.save();c.translate(h.x,h.y+4*s);c.scale(1.5*s,1.5*s);thing(h.junk,0,28);c.restore()}}}
  const T=M.task;if(T&&(T.kind==='build'||T.kind==='word')&&!T.won){for(let k=0;k<T.U.length;k++)if(!T.got[k]){const p=slot(k);c.fillStyle='#0b283a40';ell(p.x,p.y,p.r,p.r);c.strokeStyle=k===T.got.length?'#fff':'#ffffff90';c.lineWidth=k===T.got.length?4:3;c.setLineDash([8,8]);c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.stroke();c.setLineDash([])}}
  air.forEach(drawFish);for(const p of bits){c.fillStyle=p.col;ell(p.x,p.y,p.r,p.r)}
- drawHud();drawHutBtn();drawFloats();if(T?.model){const m=20*s,hh=H-y0-m*2;c.fillStyle='#1d4a63f4';c.beginPath();c.roundRect(Math.max(m,W/2-300*s),y0+m,Math.min(W-m*2,600*s),hh,22*s);c.fill();txt(T.s,W/2,y0+m+hh/2,Math.min(150*s,hh*.7,(W-80)/T.s.length/.8),(time-T.model)/.6,18)}drawEx()}
+ drawHud();drawHutBtn();drawFeedBtn();drawFloats();if(T?.model){const m=20*s,hh=H-y0-m*2;c.fillStyle='#1d4a63f4';c.beginPath();c.roundRect(Math.max(m,W/2-300*s),y0+m,Math.min(W-m*2,600*s),hh,22*s);c.fill();txt(T.s,W/2,y0+m+hh/2,Math.min(150*s,hh*.7,(W-80)/T.s.length/.8),(time-T.model)/.6,18)}if(M.feed)drawFeed();drawEx()}
+
+/* ---------- feeding Croc collected fish ----------
+   Every fish caught on the lake is kept in lkCatch so Croc can eat it. To feed him, the child builds the fish's syllable or word
+   from Ukrainian alphabet letters (with 2-3 decoy letters), left to right. New items show faint guide letters for letter recognition;
+   familiar items are spelled from memory and recorded in school. Closing never loses a fish; with exercises off, tapping the fish feeds Croc at once. */
+function feedBtn(){const hb=hutBtn();if(!hb||!lkCatch.length||L.feed||ex)return null;return{x:hb.x-hb.r*2-10,y:hb.y,r:hb.r}}
+function drawFeedBtn(){const q=feedBtn();if(!q)return;const{x,y,r}=q,z=calm?1:1+.05*Math.sin(time*4.5);
+ c.fillStyle='#0b283a44';ell(x,y+4,r*z,r*z);c.fillStyle='#ff8a3c';ell(x,y,r*z,r*z);c.fillStyle='#eaf6fc';ell(x,y,(r-4)*z,(r-4)*z);
+ const f=lkCatch[0];drawFish({t:'',x:x-r*.05,y:y+r*.03,r:r*.46,dir:-1,col:f.col,fin:f.fin,gold:f.gold,ph:0,st:'swim'});
+ c.fillStyle='#d9432f';ell(x+r*.72,y-r*.72,11,11);c.font='800 13px Nunito,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(String(lkCatch.length),x+r*.72,y-r*.71)}
+function feedDecoys(w){const pool=[...new Set([...order().join(''),'А','Б','В','Г','Д','Е','З','И','І','К','Л','М','Н','О','П','Р','С','Т','У','Х'])].filter(q=>!w.includes(q)&&![...w].some(z=>twin(z,q)));return shuffle(pool).slice(0,w.length<4?3:2)}
+function startFeed(){if(!atLake()||!lkCatch.length||L.busy||L.walk||ex||L.feed)return;foldMenu();hush();nextFeedFish()}
+function nextFeedFish(){if(!lkCatch.length){L.feed=null;return}const fish=lkCatch[0],w=fish.t,tiles=set.tasks?shuffle([...w,...feedDecoys(w)]).map(q=>({q,slot:-1,bad:-9})):[];
+ L.feed={fish,w,n:0,tiles,miss:0,slips:0,ghost:!canHear()||know(w)<2,won:0,chomp:0,bit:0,lock:0,born:time};askFeed()}
+function askFeed(){const e=L.feed;if(!e)return;if(!set.tasks){recite([e.w]);msg('Торкнись рибки, щоб погодувати Крокодила.',5);return}
+ recite([PIC[e.w]||e.w.length>2?'_СЛОВО':'_СКЛАДИ',...twiceSaid(e.w)]);msg('Погодуй Крокодила: збери літери з рибки зліва направо.',6)}
+function feedBox(){const e=L.feed,n=e.tiles.length,w=Math.min(660,W-16),per=W<600?Math.ceil(n/2):n,rows=n?Math.ceil(n/per):0,r=Math.min(42,(w-30)/(Math.max(1,per)*2.3),H*.075),stageH=clamp(H*.2,88,128),k=e.w.length,sr=set.tasks?Math.min(r*.92,(w-36)/(k*2.15)):0,slotH=set.tasks?sr*2.3+8:0,h=stageH+slotH+(rows?rows*r*2.35+14:16);
+ const p=panel.getBoundingClientRect(),topMin=Math.min(p.bottom,H*.25)+18,y=clamp(H*.5-h/2,topMin,Math.max(topMin,H-h-10)),x=W/2-w/2;
+ const cs=Math.min(stageH/108,w/440),crocX=x+w*.26,crocY=y+stageH*.72,plateX=x+w*.7,plateY=y+stageH*.54,pr=Math.min(stageH*.38,w*.12);
+ const sy=y+stageH+sr+4;
+ return{x,y,w,h,r,sr,stageH,slotH,croc:[crocX,crocY,cs],plate:[plateX,plateY,pr],
+  slot:i=>[W/2+(i-(k-1)/2)*sr*2.15,sy],home:i=>{const row=Math.floor(i/per),m=Math.min(per,n-row*per);return[W/2+(i-row*per-(m-1)/2)*r*2.3,y+stageH+slotH+r*(1.15+row*2.3)]},say:[x+30,y],shut:[x+w-26,y]}}
+function feedTap(x,y){const e=L.feed,b=feedBox(),near=([a,c_],r)=>Math.hypot(x-a,y-c_)<r;if(e.won)return;
+ if(near(b.shut,30)){closeFeed();return}
+ if(near(b.say,34)||near([b.croc[0]+18*b.croc[2],b.croc[1]-34*b.croc[2]],58*b.croc[2])){askFeed();return}
+ if(!set.tasks){if(near([b.plate[0],b.plate[1]],b.plate[2]*1.35))chompFish(e);return}
+ if(e.lock>time)return;const i=e.tiles.findIndex((t,i)=>t.slot<0&&near(b.home(i),b.r*1.12));if(i<0)return;const t=e.tiles[i];
+ if(t.q!==e.w[e.n]){t.bad=time;e.miss++;e.slips++;e.lock=time+.5;tone(330,0,.2,.05,277);recite([e.slips>1?e.w:'_ЩЕРАЗ',...(e.slips>1?[]:[e.w])]);msg(e.slips>1?'Ось потрібна літера, вона підстрибує.':'Послухай ще раз. Яка літера далі?',5);return}
+ t.slot=e.n++;t.pop=time;e.slips=0;tone([523,587,659,698,784,880,988,1047][e.n-1]||1047,0,.3,.08);
+ if(e.n===e.w.length){chompFish(e);return}
+ let c0=0;for(const u of units(e.w)){c0+=u.length;if(c0===e.n&&u.length>1&&bank[u]){recite([u]);break}}}
+async function chompFish(e){const M=L;e.won=time;lkCatch.shift();lk.fed++;if(set.tasks&&!e.ghost)credit(e.w,!e.miss);find('eat');if(lk.fed>=5)find('feast');save();
+ const say=set.tasks?[e.w,pick(PRAISE)]:[e.w];
+ await Promise.race([Promise.all([recite(say),nap(1350)]),nap(3800)]);if(L!==M||M.feed!==e)return;
+ if(lkCatch.length)nextFeedFish();else{M.feed=null;M.happy=time+2;M.hop=1;msg('Крокодил наївся! Дякую!',5)}}
+function closeFeed(){if(!L.feed||L.feed.won)return;hush();L.feed=null;msg('Гаразд. Рибки чекають у відрі.',4)}
+function drawCrocFeed(x,y,s,openAmt,chew){const G='#4aa35c',D='#3a8a4c';c.save();c.translate(x,y);c.scale(s,s);
+ c.fillStyle=G;ell(-12,18,34,30);c.fillStyle='#cfe8b0';ell(-2,22,20,22);
+ c.fillStyle='#2f79c4';c.beginPath();c.roundRect(-36,-10,50,12,5);c.fill();c.beginPath();c.roundRect(-30,-6,13,30,4);c.fill();
+ const jaw=chew?(.06+.16*Math.abs(Math.sin(time*16))):openAmt;
+ c.save();c.translate(4,-22);c.rotate(jaw);c.fillStyle=D;c.beginPath();c.roundRect(-14,0,76,14,6);c.fill();c.fillStyle='#b9554a';if(jaw>.1)c.fillRect(0,-1,54,6);c.restore();
+ c.fillStyle=G;ell(-4,-32,27,22);c.beginPath();c.roundRect(-8,-42,80,20,10);c.fill();ell(66,-40,9,9);
+ c.fillStyle='#fff';for(let i=0;i<4;i++)tri([[24+i*12,-23],[29+i*12,-13],[34+i*12,-23]],'#fff');
+ c.fillStyle='#22563a';ell(68,-43,2.6,2.2);c.fillStyle=G;ell(-3,-50,12,12);c.fillStyle='#fff';ell(-1,-51,8.5,8.5);c.fillStyle='#1c282f';ell(2,-50,3.8,4.4);
+ c.fillStyle='#f58aa580';ell(6,-31,7,4.5);
+ if(lk.gems>0){c.save();c.translate(-15,58);c.fillStyle='#fff';c.beginPath();c.moveTo(-20,-114);c.quadraticCurveTo(-22,-140,2,-138);c.quadraticCurveTo(24,-138,20,-122);c.fill();c.fillStyle='#22313b';c.beginPath();c.roundRect(-20,-122,42,8,4);c.fill();c.fillStyle='#f2b632';ell(4,-128,4,4);c.restore()}
+ c.restore()}
+function drawFeed(){const e=L.feed,b=feedBox();c.fillStyle='#0b283a88';c.fillRect(0,0,W,H);
+ c.fillStyle='#0b283a55';c.beginPath();c.roundRect(b.x,b.y+9,b.w,b.h,26);c.fill();c.fillStyle='#1d4a63';c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,26);c.fill();
+ const[cx,cy,cs]=b.croc,[px,py,pr]=b.plate,prog=e.w.length?e.n/e.w.length:0;
+ const openAmt=e.won?(e.chomp<.45?.55:.04):(.1+prog*.34+(calm?0:.04*Math.sin(time*4)));
+ drawCrocFeed(cx,cy,cs,openAmt,e.won&&e.chomp>=.45);
+ /* plate */c.fillStyle='#cfeaf7';ell(px,py+pr*.52,pr*1.32,pr*.32);c.fillStyle='#eaf6fc';ell(px,py+pr*.46,pr*1.12,pr*.22);
+ /* fish on plate or flying into Croc's mouth */if(!e.won||e.chomp<.45){const u=e.won?clamp(e.chomp/.45,0,1):0,mx=cx+46*cs,my=cy-24*cs,fx=px+(mx-px)*u,fy=py+(my-py)*u-Math.sin(u*Math.PI)*48*cs,fr=pr*(.82-.38*u);
+  drawFish({t:set.tasks?'':e.w,x:fx,y:fy,r:fr,dir:-1,col:e.fish.col,fin:e.fish.fin,gold:e.fish.gold,ph:0,st:'swim'})}
+ /* letter slots */if(set.tasks&&(!e.won||e.chomp<.45)){for(let i=0;i<e.w.length;i++){const[x,y]=b.slot(i),now=i===e.n;c.fillStyle='#0b283a66';ell(x,y,b.sr,b.sr);c.strokeStyle=now?'#ff8a3c':'#8fc4dc';c.lineWidth=now?4:2.5;c.setLineDash([7,7]);c.beginPath();c.arc(x,y,b.sr*.96,0,TAU);c.stroke();c.setLineDash([]);if(e.ghost&&i>=e.n){c.fillStyle='#ffffff60';ell(x,y,b.sr*.86,b.sr*.86);letters(e.w[i],x,y,b.sr*.9,.55)}}}
+ /* alphabet letter tiles */const hint=e.slips>1?e.tiles.find(t=>t.slot<0&&t.q===e.w[e.n]):null;
+ for(const t of e.tiles){if(t.x===undefined||e.won&&(t.slot<0||e.chomp>=.45))continue;const wob=!calm&&time-t.bad<.5?Math.sin((time-t.bad)*40)*6:0,j=t===hint&&!calm?Math.abs(Math.sin(time*5))*9:e.won&&!calm?Math.max(0,Math.sin((time-e.won)*6-t.slot*.7))*8:0;
+  if(t===hint){c.fillStyle='#ffd23c';ell(t.x,t.y-j,t.r*1.12,t.r*1.12)}snowball(t.x+wob,t.y-j,t.r*.96);letters(t.q,t.x+wob,t.y-j,t.r*.96,1,t.pop)}
+ /* remaining fish badge */const rem=lkCatch.length+(e.won?1:0);if(rem>1){c.fillStyle='#2f6b88';c.beginPath();c.roundRect(b.x+b.w-92,b.y+12,56,26,13);c.fill();c.font='800 14px Nunito,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#eaf6fc';c.fillText('×'+rem,b.x+b.w-64,b.y+25)}
+ speaker(b.say[0],b.say[1],25);const[zx,zy]=b.shut;c.fillStyle='#fff';ell(zx,zy,19,19);c.strokeStyle='#5d8299';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(zx-6,zy-6);c.lineTo(zx+6,zy+6);c.moveTo(zx+6,zy-6);c.lineTo(zx-6,zy+6);c.stroke()}
 
 /* ---------- Croc's house ----------
    Every catch leaves its letters in the bucket (hm.pail). Croc carries the bucket home and pours the letters into a jar (hm.jar: letter -> how many).
@@ -1323,7 +1386,7 @@ function morning(greet){bye=null;late=0;document.body.classList.remove('bye');se
 function clock(dt){if(day.d!==gameDay()){const was=!!bye||day.shut;newDay();if(was)morning(1)}
  if(bye||!$('adult').hidden||staged())return;if(time-touched<60)day.s+=dt;const l=leftToday();
  if(l<120&&!day.warned&&!ex){day.warned=1;if(set.sky<2){set.sky=2;labels();scenery()}msg('Скоро ніч. Ще трошки пограємо.',7);later(talking>time?3:.2,()=>recite(['_СКОРО']))}
- if(l<=0){late+=dt;if(late>90&&ex){ex=null;hush()}if(!ex&&!held.size&&!fly.length&&!(atLake()&&L.busy)&&!(atHome()&&(Rm.sp||Rm.pour.length))&&talking<time&&!grown.some(g=>g.t<GROW)||late>100)goodNight()}}
+ if(l<=0){late+=dt;if(late>90&&ex){ex=null;hush()}if(!ex&&!held.size&&!fly.length&&!(atLake()&&(L.busy||L.feed))&&!(atHome()&&(Rm.sp||Rm.pour.length))&&talking<time&&!grown.some(g=>g.t<GROW)||late>100)goodNight()}}
 function goodNight(){if(bye)return;goTo('snow');tray();ex=null;hush();talks=[];floats=[];for(const p of held.values())if(p.b)p.b.held=false;held.clear();day.shut=1;late=0;
  bye={t:-1.6,from:null,x:spotForDino(),sang:0,said:0,end:SONG.length*LINE+LEAD};document.body.classList.add('bye');$('album').hidden=true;set.sky=3;if(set.w!=='snow')weather('snow',1);labels();scenery();save();lullaby(bye)}
 function sleepNow(){day.shut=1;bye={t:1e4,x:spotForDino(),sang:1,said:1,end:0};document.body.classList.add('bye');set.sky=3;labels();scenery()}
@@ -1479,7 +1542,7 @@ function poke(x,y){
 }
 fx.addEventListener('pointerdown',e=>{
  if(e.button)return;e.preventDefault();audio();touched=time;if(bye){tapNight();return}try{fx.setPointerCapture(e.pointerId)}catch{}
- const x=e.clientX,y=e.clientY,p={x,y,x0:x,y0:y,t:performance.now(),b:null,ox:0,oy:0};held.set(e.pointerId,p);if(ex){p.pl=true;exTap(x,y);return}if(set.place!=='snow'){p.btn=hitButton(x,y);if(p.btn&&Rm.sp){if(Rm.sp.won){p.btn=null;p.pl=true;return}dropWord()}if(p.btn)p.btn.classList.add('down');else{p.pl=true;if(!inR(panel.getBoundingClientRect(),x,y)){if(!panel.classList.contains('min'))foldMenu();else if(atLake())lakeTap(x,y);else homeTap(x,y)}}return}p.tray=trayB;if(trayB)tray();const hh=hud();if(hh&&x>hh.x-150*hh.s&&y>hh.y-115*hh.s&&y<hh.y+8*hh.s){p.pl=true;request();return}
+ const x=e.clientX,y=e.clientY,p={x,y,x0:x,y0:y,t:performance.now(),b:null,ox:0,oy:0};held.set(e.pointerId,p);if(ex){p.pl=true;exTap(x,y);return}if(set.place!=='snow'){p.btn=hitButton(x,y);if(p.btn&&Rm.sp){if(Rm.sp.won){p.btn=null;p.pl=true;return}dropWord()}if(p.btn&&L.feed){if(L.feed.won){p.btn=null;p.pl=true;return}closeFeed()}if(p.btn)p.btn.classList.add('down');else{p.pl=true;if(!inR(panel.getBoundingClientRect(),x,y)){if(!panel.classList.contains('min'))foldMenu();else if(atLake())lakeTap(x,y);else homeTap(x,y)}}return}p.tray=trayB;if(trayB)tray();const hh=hud();if(hh&&x>hh.x-150*hh.s&&y>hh.y-115*hh.s&&y<hh.y+8*hh.s){p.pl=true;request();return}
  const sb=sayBtns().find(q=>Math.hypot(x-q.x,y-q.y)<BTN+7);if(sb){p.pl=true;readWhole(sb.r);return}if(pluck(x,y)){p.pl=true;return}if(crit&&Math.hypot(x-crit.x,y-crit.y+20)<48||star&&Math.hypot(x-star.x,y-star.y)<60){p.pl=true;poke(x,y);return}
  let b=hitBall(x,y);if(b&&base(b).done)b=base(b);if(b&&(b.held||base(b).held))return;
  p.btn=hitButton(x,y);
@@ -1554,7 +1617,7 @@ $('music').onclick=()=>{set.music^=1;audio();labels();save()};
 $('sound').onclick=()=>{set.sound^=1;if(!set.sound)audio();labels();save()};
 $('hide').onclick=()=>{const m=panel.classList.toggle('min');$('hide').textContent=m?'Меню':'Сховати';if(m&&set.place==='snow')surf.filter(s=>/^r/.test(s.id)).forEach(s=>shed(s,1));layout()};
 $('book').onclick=()=>{album();$('wname').value=set.world;$('album').hidden=false;$('shut').focus()};
-const shut=()=>{$('album').hidden=true};$('shut').onclick=shut;$('album').onclick=e=>{if(e.target===$('album'))shut()};addEventListener('keydown',e=>{if(e.key==='Escape'){closeEx();dropWord();shut();$('adult').hidden=true}});
+const shut=()=>{$('album').hidden=true};$('shut').onclick=shut;$('album').onclick=e=>{if(e.target===$('album'))shut()};addEventListener('keydown',e=>{if(e.key==='Escape'){closeEx();dropWord();closeFeed();shut();$('adult').hidden=true}});
 /* ---------- for grown-ups ---------- */
 const LV=['','Перші склади','Усі склади','Склади й слова'];
 const OFTEN=['Щоразу','Час від часу, через 3–6 дій','Зрідка, через 10–15 дій'];
@@ -1569,7 +1632,7 @@ $('limit').onclick=()=>{set.limit=LIMITS[(LIMITS.indexOf(set.limit)+1)%LIMITS.le
 $('more').onclick=()=>{if(set.limit)day.extra=Math.max(0,Math.ceil(day.s/60)-set.limit)+10;day.warned=0;day.shut=0;$('adult').hidden=true;touched=time;if(bye){hushSong();morning()}else msg('Додано 10 хвилин.',4);save()};
 $('sing').onclick=()=>{audio();$('adult').hidden=true;goodNight()};
 {let at=0;const d=$('nightdoor');d.onpointerdown=()=>{at=performance.now()};d.onclick=e=>{audio();if(e.detail===0||performance.now()-at>1100){adults();$('adult').hidden=false;$('dshut').focus()}};d.oncontextmenu=e=>e.preventDefault()}
-$('tasks').onclick=()=>{set.tasks^=1;dropWord();if(atLake()&&!L.busy){for(const f of L.fish)leave(f);L.task=null}adults();save()};$('often').onclick=()=>{set.often=(set.often+1)%3;school.left=set.often?rest4(0):0;adults();save()};$('level').onclick=()=>{school.lvl=school.lvl%3+1;if(plan&&!okPlan(plan))nextPlan();if(atLake()&&!L.busy){for(const f of L.fish)leave(f);L.task=null}adults();save()};
+$('tasks').onclick=()=>{set.tasks^=1;dropWord();closeFeed();if(atLake()&&!L.busy){for(const f of L.fish)leave(f);L.task=null}adults();save()};$('often').onclick=()=>{set.often=(set.often+1)%3;school.left=set.often?rest4(0):0;adults();save()};$('level').onclick=()=>{school.lvl=school.lvl%3+1;if(plan&&!okPlan(plan))nextPlan();if(atLake()&&!L.busy){for(const f of L.fish)leave(f);L.task=null}adults();save()};
 /* ---------- report for grown-ups ----------
    Made on the device from what the game already keeps, and handed over as a file. Nothing is sent anywhere.
    The stage comes from results, never from the level a grown-up may have picked by hand. */
@@ -1619,12 +1682,12 @@ $('csv').onclick=()=>hand(records(),`snihovyi-den-zapysy-${today()}.csv`);
 $('forget').onclick=()=>twice($('forget'),'Торкнись ще раз, щоб стерти',()=>{school=newSchool();adults();save()});
 $('go').onsubmit=e=>{e.preventDefault();const n=$('wname').value.trim();if(n){$('wname').blur();shut();travel(n)}};
 const KEY='snow-day-4';
-const state=()=>({day:{...day},lake:{...lk},home:{jar:{...hm.jar},pail:hm.pail,got:{...hm.got},wish:hm.wish},swap:{...swap},W,H,plan,school,words,mine,grown:grown.map(g=>({w:g.w,u:g.u})),set:{...set},built,found,ice,at:Date.now(),snow:F?[...F.h].filter((_,i)=>i%6===0).map(Math.round):[],lost:lost.map(l=>l.got),balls:balls.filter(b=>!b.up).map((b,i,a)=>({x:b.x,y:b.y,r:b.r,a:b.a,seed:b.seed,done:b.done,look:b.look,wet:b.wet,ice:b.ice,life:b.life,umb:b.umb,kind:b.kind,ch:b.ch,own:b.own,mute:b.mute,nx:a.indexOf(b.nx),name:b.name,on:a.indexOf(b.on)}))});
+const state=()=>({day:{...day},lake:{...lk},catch:lkCatch.map(f=>({...f})),home:{jar:{...hm.jar},pail:hm.pail,got:{...hm.got},wish:hm.wish},swap:{...swap},W,H,plan,school,words,mine,grown:grown.map(g=>({w:g.w,u:g.u})),set:{...set},built,found,ice,at:Date.now(),snow:F?[...F.h].filter((_,i)=>i%6===0).map(Math.round):[],lost:lost.map(l=>l.got),balls:balls.filter(b=>!b.up).map((b,i,a)=>({x:b.x,y:b.y,r:b.r,a:b.a,seed:b.seed,done:b.done,look:b.look,wet:b.wet,ice:b.ice,life:b.life,umb:b.umb,kind:b.kind,ch:b.ch,own:b.own,mute:b.mute,nx:a.indexOf(b.nx),name:b.name,on:a.indexOf(b.on)}))});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}}
 setInterval(save,5000);
 function start(d){
  if(!d?.balls)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(d?.set){for(const k in set)if(k in d.set)set[k]=d.set[k];if(!TIP[set.w])set.w='snow';set.often=clamp(set.often|0,0,2);if(!LIMITS.includes(set.limit))set.limit=15;set.sky=clamp(set.sky|0,0,3);if(set.place==='home')set.place='lake';if(set.place!=='lake')set.place='snow';for(const k in lk)lk[k]=Math.max(0,Math.floor(+d.lake?.[k]||0));if(TIP[d.swap?.w])swap={w:d.swap.w,ice:clamp(+d.swap.ice||0,0,1)};built=+d.built||0;found=d.found||{};ice=+d.ice||0}
+ if(d?.set){for(const k in set)if(k in d.set)set[k]=d.set[k];if(!TIP[set.w])set.w='snow';set.often=clamp(set.often|0,0,2);if(!LIMITS.includes(set.limit))set.limit=15;set.sky=clamp(set.sky|0,0,3);if(set.place==='home')set.place='lake';if(set.place!=='lake')set.place='snow';for(const k in lk)lk[k]=Math.max(0,Math.floor(+d.lake?.[k]||0));if(Array.isArray(d.catch))lkCatch=d.catch.filter(f=>f&&typeof f.t==='string'&&/^[А-ЯІЇЄҐ’]{1,10}$/.test(f.t)).slice(-MAXCATCH).map(f=>({t:f.t,col:FISHC.includes(f.col)?f.col:FISHC[0],fin:clamp(f.fin|0,0,2),gold:f.gold?1:0}));if(TIP[d.swap?.w])swap={w:d.swap.w,ice:clamp(+d.swap.ice||0,0,1)};built=+d.built||0;found=d.found||{};ice=+d.ice||0}
  if(d?.home){const q=d.home;for(const k in q.jar||{})if(k.length===1&&ABC.includes(k))hm.jar[k]=clamp(Math.floor(+q.jar[k]||0),0,99);stow(String(q.pail||''));for(const w of GOODS){const n=Math.min(3,Math.floor(+q.got?.[w]||0));if(n>0)hm.got[w]=n}if(GOODS.includes(q.wish))hm.wish=q.wish}
  if(d?.school){const q=d.school,nn=v=>Math.max(0,+v||0);school.lvl=clamp(q.lvl|0,1,3);for(const k of['n','plans','done','gap','run'])school[k]=nn(q[k]);school.left=q.left===undefined?2:Math.min(14,nn(q.left));const good=/^[А-ЯІЇЄҐ’]{1,10}$/;for(const k in q.m||{})if(good.test(k))school.m[k]=Math.min(5,nn(q.m[k]));if(good.test(q.again))school.again=q.again;for(const k in q.days||{})if(good.test(k)&&Array.isArray(q.days[k]))school.days[k]=[...new Set(q.days[k].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)))].slice(0,3);for(const k of Object.keys(q.hist||{}).sort().slice(-400))if(/^\d{4}-\d\d-\d\d$/.test(k)){const h=q.hist[k]||{};school.hist[k]={n:Math.max(1,nn(h.n)),ok:nn(h.ok),k:nn(h.k)}}for(const k in q.log||{})if(good.test(k)){const g=q.log[k];school.log[k]={n:Math.max(1,nn(g.n)),ok:nn(g.ok),c:Object.fromEntries(Object.entries(g.c||{}).filter(([t])=>good.test(t)).map(([t,n])=>[t,nn(n)]))}}}
  if(okPlan(d?.plan))plan=d.plan;for(const w in d?.words||{})if(PIC[w])words[w]=1;for(const w in d?.mine||{})if(/^[А-ЯІЇЄҐ’]{3,10}$/.test(w))mine[w]=1;grown=(d?.grown||[]).filter(g=>PIC[g.w]).map(g=>({w:g.w,u:clamp(+g.u||.5,0,1),t:GROW+1,hop:0}));

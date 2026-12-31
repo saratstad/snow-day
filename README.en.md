@@ -16,7 +16,7 @@ A winter game for children learning to read in Ukrainian. Roll snowballs, build 
 - **Write your own.** Tap a blank snowball and choose a letter.
 - **Change the weather.** There is snow, blizzard, rain, frost and sun. Snowmen melt in the rain, and frost turns everything wet to ice.
 - **Travel to a new world.** Every name creates its own landscape, always the same one.
-- **Look for discoveries.** There are 46 in the game.
+- **Look for discoveries.** There are 48 in the game.
 
 ## Fishing
 
@@ -27,6 +27,7 @@ Tap «Риболовля» (Fishing) in the menu. Dino asks for a syllable or a 
 - **Catch a syllable.** Listen and tap the fish that carries it. Any other fish slips off the hook, and Dino says what was on it.
 - **Build a syllable or a word.** Catch the letters and pieces in order, left to right.
 - **Fill the bucket.** After five catches a chest comes up. Read a word to open it. The chests hold six treasures for the pier.
+- **Feed Croc.** Every caught fish stays in the bucket for Croc. Tap Croc or the fish button and assemble the fish's letters in order from the alphabet tiles so Croc can eat it. Closing costs nothing.
 - **Watch the weather and the pool.** Weather changes every four catches. In frost the lake freezes: tap anywhere on the ice to crack open one or more holes, and tap any open hole to move Croc's bobber there. When the ice melts, drifting ice floes bob on the waves and split when tapped; tap the water surface for ripples, pop rising bubbles, or sway the underwater seaweed.
 
 The syllables, the voice and the progress are shared with the snow field.
