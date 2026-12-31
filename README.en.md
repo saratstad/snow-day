@@ -28,7 +28,8 @@ Tap «Риболовля» (Fishing) in the menu. Dino asks for a syllable or a 
 - **Build a syllable or a word.** Catch the letters and pieces in order, left to right.
 - **Fill the bucket.** After five catches a chest comes up. Read a word to open it. The chests hold six treasures for the pier.
 - **Feed Croc.** Every caught fish stays in the bucket for Croc. Tap Croc or the fish button and assemble the fish's letters in order from the alphabet tiles so Croc can eat it. Closing costs nothing.
-- **Watch the weather and the pool.** Weather changes every four catches. In frost the lake freezes: tap anywhere on the ice to crack open one or more holes, and tap any open hole to move Croc's bobber there. When the ice melts, drifting ice floes bob on the waves and split when tapped; tap the water surface for ripples, pop rising bubbles, or sway the underwater seaweed.
+- **Watch the weather.** It changes every four catches. In frost the lake freezes: tap anywhere on the ice to crack open one or more holes, and tap any open hole to move the bobber there.
+- **Play with the pool.** When the ice melts, drifting floes bob on the waves – tap them to push them aside or split them. Tap open water to make ripples and waves, pop rising bubbles, sway the seaweed on the bottom, and watch for tiny minnows leaping out of the water.
 
 The syllables, the voice and the progress are shared with the snow field.
 
