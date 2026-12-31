@@ -937,14 +937,28 @@ const hitGrown=(x,y)=>grown.find(g=>g.t>=GROW&&Math.abs(x-g.u*W)<48*picS()&&y<to
    Five catches fill the bucket (it keeps their letters for Croc's house), and a chest comes up that opens with a word to read. The weather turns every four catches; in frost the lake freezes and needs a hole.
    Each place keeps its own weather (swap), so no snowman melts while nobody is looking. With exercises off, any fish may be caught and is only read aloud. */
 const atLake=()=>set.place==='lake',FULL=5,GEMS=['капітанський кашкет','ліхтар','прапорець','якір','парасоля','морська зірка'];
-const LTIP={snow:'Тихо падає сніг. Рибки підпливли ближче.',blizzard:'Завія! На озері хвилі.',rain:'Дощ стукає по воді.',freeze:'Озеро замерзає. Постукай по кризі, щоб зробити ополонку.',sun:'Сонце! Крига тане.'};
+const LTIP={snow:'Тихо падає сніг. Рибки підпливли ближче.',blizzard:'Завія! На озері хвилі.',rain:'Дощ стукає по воді.',freeze:'Озеро замерзає. Постукай по кризі в будь-якому місці, щоб зробити ополонку.',sun:'Сонце! Крига тане й пливуть крижинки.'};
 const LNEXT={snow:['freeze','rain','sun'],blizzard:['freeze','snow'],rain:['sun','freeze'],freeze:['sun','snow'],sun:['rain','snow','blizzard']};
 const FISHC=['#ff9d3c','#e4675a','#5fb8e0','#9a7fd8','#4fb89a','#f2b632','#e87aa6'],WATER=[['#6fb0c4','#27607e'],['#58b7d8','#1f658c'],['#4d93ad','#1b4f6d'],['#245a78','#0c2a40']];
-const newLake=()=>({fish:[],task:null,hook:null,hole:0,n:0,last:'',busy:0,wait:.8,nag:-9,happy:0,hop:0,junkT:0,lay:'',hadEx:0});
+const newLake=()=>({fish:[],task:null,hook:null,holes:[],floes:[],ripples:[],waves:[],bubbles:[],kelp:[],minnow:null,minnowT:5,wasIce:0,activeHole:null,n:0,last:'',busy:0,wait:.8,nag:-9,happy:0,hop:0,junkT:0,lay:'',hadEx:0});
 let L=newLake(),lk={total:0,bucket:0,box:0,gems:0,since:0,turns:0,gold:0},swap={w:'snow',ice:0},wasMin=false;
 function pier(){const s=clamp(Math.min(W/560,H/620),.55,1.25),y=Math.round(H*(H<500?.56:.5)),w=Math.min(190*s,W*.36);return{s,y,w,x:w-34*s,tip:{x:w+72*s,y:y-128*s},bx:Math.max(24*s,w-150*s),chest:Math.min(W-60*s,W*.84)}}
-const wave=x=>calm||iced()?0:Math.sin(x*.02+time*1.6)*{snow:2,blizzard:8,rain:3,freeze:1,sun:2}[set.w]+Math.sin(x*.047-time*2.1)*{snow:1,blizzard:4,rain:2,freeze:0,sun:1}[set.w];
-const shutIn=()=>iced()&&L.hole<3;
+function wave(x){if(calm||iced())return 0;let v=Math.sin(x*.02+time*1.6)*{snow:2,blizzard:8,rain:3,freeze:1,sun:2}[set.w]+Math.sin(x*.047-time*2.1)*{snow:1,blizzard:4,rain:2,freeze:0,sun:1}[set.w];for(const q of L.waves){const d=Math.abs(x-q.x),age=time-q.t;if(d<180&&age<1.8)v+=Math.sin(d*.06-age*10)*q.amp*Math.exp(-age*2.2-d*.012)}return v}
+const holeX=h=>{const P=pier();return clamp(h.u*W,P.w+32*P.s,W-38*P.s)};
+const openHoles=()=>L.holes.filter(h=>h.hits>=3);
+const shutIn=()=>iced()&&!openHoles().length;
+function entryX(tx){const P=pier();if(!iced())return P.tip.x;const oh=openHoles();if(!oh.length)return P.tip.x;if(tx==null&&L.activeHole&&oh.includes(L.activeHole))return holeX(L.activeHole);const ref=tx??P.tip.x;return holeX(oh.reduce((a,b)=>Math.abs(holeX(b)-ref)<Math.abs(holeX(a)-ref)?b:a))}
+function addRipple(x,maxR=44,amp=5){if(calm)return;L.ripples.push({x,r:4,maxR,a:1});if(L.ripples.length>18)L.ripples.shift();if(!iced()&&amp>0){L.waves.push({x,amp,t:time});if(L.waves.length>8)L.waves.shift()}}
+function spawnFloe(x,w,life=20){const P=pier();L.floes.push({x:clamp(x,P.w+24*P.s,W-24*P.s),w,h:clamp(w*.22,6,11)*P.s,vx:rnd(-18,18),tilt:rnd(-.08,.08),vt:0,life,maxLife:life,ph:rnd(0,TAU)});if(L.floes.length>10)L.floes.shift()}
+function spawnBubble(x,y,r){L.bubbles.push({x,y,r:r||rnd(3,7.5),sp:rnd(22,48),ph:rnd(0,TAU)});if(L.bubbles.length>24)L.bubbles.shift()}
+function tapIce(x){const P=pier(),M=L,tx=clamp(x,P.w+32*P.s,W-38*P.s);let h=M.holes.find(q=>Math.abs(holeX(q)-tx)<58*P.s);
+ if(h&&h.hits>=3){const hx=holeX(h);M.activeHole=h;addRipple(hx,38,0);puff(hx,P.y,7,'#bfe0f0');tone(420,0,.15,.06,560);if(!M.busy&&!M.hook.path.length)run([[hx,P.y+10*P.s]],null);return}
+ if(!h){if(M.holes.length>=4){const idx=M.holes.findIndex(q=>q.hits<3);M.holes.splice(idx>=0?idx:0,1)}h={u:tx/W,hits:0,r:0,born:time};M.holes.push(h)}
+ h.hits++;const hx=holeX(h);puff(hx,P.y,11,'#e6f7ff');
+ if(h.hits<3){tone([880,1180][h.hits-1],0,.24,.1);if(M.holes.length===1&&h.hits===1)msg('Ще трохи! Постукай ще раз.',3)}
+ else{M.activeHole=h;shatter(hx,P.y,36);addRipple(hx,46,0);spawnFloe(hx-18*P.s,rnd(22,34)*P.s,16);spawnFloe(hx+18*P.s,rnd(18,28)*P.s,16);tone(300,0,.22,.12,90);
+  const cnt=openHoles().length;msg(cnt>1?`Ще одна ополонка готова! (${cnt})`:'Ополонка готова! Можна ловити рибку або пробити ще одну.',4);
+  if(!M.busy&&!M.hook.path.length)run([[hx,P.y+10*P.s]],null)}}
 
 /* going there and back */
 function dress(){const l=set.place!=='snow';document.body.classList.toggle('lake',l);document.body.classList.toggle('home',atHome());panel.classList.toggle('min',l||wasMin);$('hide').textContent=panel.classList.contains('min')?'Меню':'Сховати'}
@@ -975,11 +989,11 @@ const inBucket=(f,then)=>{const P=pier();toss(f,P.bx,P.y-44*P.s,13*P.s,()=>{L.fi
 function slot(k){const T=L.task,n=T.U.length,P=pier(),x0=P.tip.x+16*P.s,r=clamp((W-x0-16)/(n*2.25),18,48*P.s);return{x:x0+(W-x0)/2+(k-(n-1)/2)*r*2.25,y:P.y-r-(lk.box?64:26)*P.s,r}}
 
 /* ---------- rod and line ---------- */
-const restHook=()=>{const P=pier();return[P.tip.x,shutIn()?P.y-22*P.s:P.y+10*P.s]};
+const restHook=()=>{const P=pier();return[entryX(),shutIn()?P.y-22*P.s:P.y+10*P.s]};
 function run(path,then){const h=L.hook,all=path.reduce(([d,x,y],p)=>[d+Math.hypot(p[0]-x,p[1]-y),...p],[0,h.x,h.y])[0];h.path=path;h.v=Math.max(420,all/.75);h.then=then}
-function reel(then){const P=pier();run([[P.tip.x,P.y+8],[P.tip.x,P.tip.y+58*P.s]],then)}
-function castFor(f){const P=pier();if(shutIn()){L.nag=time;tone(220,0,.15,.08);msg('Крига! Постукай по кризі, де кружечок.',5);return}
- L.busy=1;f.still=1;tone(660,0,.2,.05,330);run([[P.tip.x,P.y+10],[f.x,f.y]],()=>bite(f))}
+function reel(then){const P=pier(),ex_=L.hook?.ex||entryX();run([[ex_,P.y+8],[P.tip.x,P.tip.y+58*P.s]],then)}
+function castFor(f){const P=pier();if(shutIn()){L.nag=time;tone(220,0,.15,.08);msg('Крига! Постукай по кризі в будь-якому місці, щоб зробити ополонку.',5);return}
+ const ex_=entryX(f.x);if(L.hook)L.hook.ex=ex_;L.busy=1;f.still=1;tone(660,0,.2,.05,330);addRipple(ex_,42,6);run([[ex_,P.y+10],[f.x,f.y]],()=>bite(f))}
 function bite(f){const T=L.task;if(!T||!L.fish.includes(f)){L.busy=0;return}tone(440,0,.15,.06);
  if(T.kind==='find'?f.t!==T.s:T.kind==='word'&&f.t!==T.U[T.got.length]){f.still=0;f.shy=time;puff(f.x,f.y,8,'#d9f2fb');run([restHook()],null);slipped(f.t);return}
  f.st='hook';if(T.kind==='find'&&lk.total-lk.gold>=9){f.gold=1;lk.gold=lk.total+1}reel(()=>landed(f))}
@@ -1009,30 +1023,63 @@ async function filled(M){lk.total++;lk.since++;lk.bucket++;
  if(lk.since>=4&&!day.warned){lk.since=0;lk.turns++;if(lk.turns%2===0)set.sky=(set.sky+1)%4;weather(pick(LNEXT[set.w]))}save()}
 function openBox(){if(!lk.box||ex)return;gate('chest','chest',()=>{const P=pier();lk.box=0;lk.gems++;puff(P.chest,P.y-20*P.s,30,'#ffe06a');chime();find('chest');const g=GEMS[lk.gems-1],m=lacks(wish(),1);stow(m);if(lk.gems===GEMS.length)find('pier');msg(`У скрині ${[g,m.length?'літери '+m.join(', '):''].filter(Boolean).join(' і ')||'золоті монети'}! Неси відро до хати.`,7);L.happy=time+2;save()},{kind:'pic'})}
 /* a cast where nobody swims: mostly bubbles, sometimes a surprise */
-function castEmpty(x,y){if(shutIn()||time<L.junkT){puff(x,y,4,'#d9f2fb');tone(500,0,.12,.03,700);return}
- const M=L,P=pier();M.junkT=time+14;M.busy=1;run([[P.tip.x,P.y+10],[x,y]],()=>{const k=found.boot?pick([-1,0,1,4]):1;M.hook.junk=k;reel(()=>{if(k<0)msg('Це просто водорості.',4);else{msg(`Оце так риба! ${THINGS[k][0][0].toUpperCase()+THINGS[k][0].slice(1)}.`,5);if(k===1)find('boot')}tone(392,0,.2,.08,523);setTimeout(()=>{if(L===M&&M.hook.junk===k){puff(M.hook.x,M.hook.y+16,10);M.hook.junk=null;M.busy=0;run([restHook()],null)}},1300)})})}
+function castEmpty(x,y){if(shutIn()||time<L.junkT){puff(x,y,5,'#d9f2fb');spawnBubble(x,y,rnd(4,7));addRipple(x,34,4);tone(500,0,.12,.03,700);return}
+ const M=L,P=pier(),ex_=entryX(x);if(M.hook)M.hook.ex=ex_;M.junkT=time+14;M.busy=1;addRipple(ex_,38,5);run([[ex_,P.y+10],[x,y]],()=>{const k=found.boot?pick([-1,0,1,4]):1;M.hook.junk=k;reel(()=>{if(k<0)msg('Це просто водорості.',4);else{msg(`Оце так риба! ${THINGS[k][0][0].toUpperCase()+THINGS[k][0].slice(1)}.`,5);if(k===1)find('boot')}tone(392,0,.2,.08,523);setTimeout(()=>{if(L===M&&M.hook.junk===k){puff(M.hook.x,M.hook.y+16,10);M.hook.junk=null;M.busy=0;run([restHook()],null)}},1300)})})}
 
 function lakeTap(x,y){const M=L,P=pier(),h=hud();if(h&&x>h.x-150*h.s&&y>h.y-115*h.s&&y<h.y+8*h.s){if(!M.busy)askFish();return}
  if(star&&Math.hypot(x-star.x,y-star.y)<60||crit&&Math.hypot(x-crit.x,y-crit.y+16)<44){poke(x,y);return}
  const hb=hutBtn();if(M.walk)return;if(hb&&Math.hypot(x-hb.x,y-hb.y)<hb.r+8||Math.abs(x-P.bx)<27*P.s&&y>P.y-62*P.s&&y<P.y-8*P.s){carry();return}
- if(shutIn()&&Math.abs(y-P.y)<46&&Math.abs(x-P.tip.x)<90){M.hole++;const q=M.hole;puff(P.tip.x,P.y,10,'#e6f7ff');if(q<3)tone([900,1200][q-1],0,.25,.1);else{shatter(P.tip.x,P.y,34);tone(300,0,.2,.12,90);msg('Ополонка готова! Лови рибку.',4);if(!M.busy)run([restHook()],null)}return}
  if(lk.box&&!M.busy&&Math.hypot(x-P.chest,y-P.y+14*P.s)<54*P.s){openBox();return}
  if(x<P.w+44*P.s&&y>P.y-140*P.s&&y<P.y){M.hop=1;M.happy=time+1;tone(220,0,.15,.12,330);tone(330,.12,.2,.1,247);return}
+ /* interactive ice anywhere across the lake */
+ if(iced()&&Math.abs(y-P.y)<46&&x>P.w+10*P.s){tapIce(x);return}
+ /* interactive drifting ice floes */
+ if(Math.abs(y-P.y)<36){const fl=M.floes.find(q=>Math.abs(x-q.x)<q.w*.65+14);if(fl){puff(fl.x,P.y,10,'#e6f7ff');addRipple(fl.x,44,6);tone(760,0,.14,.07,520);
+  if(fl.w>36*P.s&&M.floes.length<10){const hw=fl.w*.54;fl.w=hw;fl.vx=-26;fl.vt=-2.4;spawnFloe(fl.x+hw*.7,hw,fl.life);M.floes[M.floes.length-1].vx=26;M.floes[M.floes.length-1].vt=2.4}
+  else{fl.vx+=(fl.x<x?-1:1)*38;fl.vt+=(fl.x<x?-1:1)*2.6}return}}
  if(y<P.y-10){poke(x,y);return}
+ /* lettered fish always take priority underwater */
+ const f=!M.busy&&M.task&&!M.hook.path.length?M.fish.filter(f=>f.st==='swim'&&Math.hypot((x-f.x)/1.25,y-f.y)<f.r*1.08+8).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]:null;
+ if(f){castFor(f);return}
+ /* interactive open water surface splash & wave */
+ if(!iced()&&Math.abs(y-P.y)<34&&x>P.w){addRipple(x,56,9);puff(x,P.y,10,'#bfe0f0');tone(360,0,.16,.07,210);
+  for(const q of M.fish)if(q.st==='swim'&&Math.abs(q.x-x)<140){q.dir=x>q.x?1:-1;q.shy=time-.3}return}
+ /* pop underwater bubbles */
+ let popped=0;for(let i=M.bubbles.length-1;i>=0;i--){const b=M.bubbles[i];if(Math.hypot(x-b.x,y-b.y)<b.r+30){M.bubbles.splice(i,1);puff(b.x,b.y,5,'#e6f7ff');tone(580+popped*110,popped*.04,.1,.06,920+popped*90);popped++}}
+ if(popped){for(let i=0;i<Math.min(3,popped+1);i++)spawnBubble(x+rnd(-18,18),y+rnd(-8,12),rnd(2.5,5));return}
+ /* disturb seabed kelp */
+ if(y>H-95*P.s&&M.kelp.length){const n=M.kelp.length;let hit=0;M.kelp.forEach((k,i)=>{const kx=(i+.5+.3*Math.sin(i*7))*W/n;if(Math.abs(x-kx)<55*P.s){k.v+=(kx>x?1:-1)*95;for(let j=0;j<2;j++)spawnBubble(kx+rnd(-10,10),H-28*P.s,rnd(3,6));hit=1}});if(hit){tone(290,0,.16,.05,440);return}}
  if(M.busy||!M.task||M.hook.path.length)return;
- const f=M.fish.filter(f=>f.st==='swim'&&Math.hypot((x-f.x)/1.25,y-f.y)<f.r*1.08+8).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];
- if(f)castFor(f);else castEmpty(x,y)}
+ castEmpty(x,y)}
 
-function lakeStep(dt){const w=set.w,P=pier(),M=L;ice=clamp(ice+dt*{snow:0,blizzard:0,rain:-.14,freeze:.3,sun:-.12}[w],0,1);if(!iced())M.hole=0;
- if(!M.hook){const[x,y]=restHook();M.hook={x,y,path:[],v:0,then:null,junk:null}}
- if(M.lay!==W+'x'+H){if(M.lay){const[x,y]=restHook();if(!M.busy)Object.assign(M.hook,{x,y,path:[],then:null})}M.lay=W+'x'+H;rehome()}
+function lakeStep(dt){const w=set.w,P=pier(),M=L;ice=clamp(ice+dt*{snow:0,blizzard:0,rain:-.14,freeze:.3,sun:-.12}[w],0,1);
+ const fz=iced();if(M.wasIce&&!fz){for(let i=0;i<5;i++)spawnFloe(P.w+(i+.6)*(W-P.w)/5,rnd(34,58)*P.s,22);M.holes=[];M.activeHole=null}
+ if(!fz){M.holes=[];M.activeHole=null}M.wasIce=fz?1:0;
+ for(const q of M.holes)if(q.hits>=3)q.r=Math.min(38*P.s,(q.r||10*P.s)+dt*140*P.s);
+ /* drifting ice floes */
+ for(const fl of M.floes){fl.life-=dt*(w==='sun'?1.8:w==='rain'?1.4:w==='freeze'?.15:.7);fl.vx+=((fz?0:gust*.25)-fl.vx)*Math.min(1,dt*(fz?3.5:1.2));fl.x+=fl.vx*dt;if(fl.x<P.w+20*P.s){fl.x=P.w+20*P.s;fl.vx=Math.abs(fl.vx)*.6}if(fl.x>W-20*P.s){fl.x=W-20*P.s;fl.vx=-Math.abs(fl.vx)*.6}fl.vt+=(-fl.tilt*14-fl.vt*4)*dt;fl.tilt+=fl.vt*dt}
+ M.floes=M.floes.filter(fl=>fl.life>0);
+ /* expanding ripples & wave impulses */
+ for(const r of M.ripples){r.r+=dt*58;r.a=Math.max(0,1-r.r/r.maxR)}M.ripples=M.ripples.filter(r=>r.a>.02);
+ M.waves=M.waves.filter(q=>time-q.t<1.8);
+ /* interactive underwater bubbles */
+ if(!calm){const wantB=9;while(M.bubbles.length<wantB)spawnBubble(rnd(20,W-20),rnd(P.y+30,H-20));
+  for(const b of M.bubbles){b.y-=b.sp*dt;b.x+=Math.sin(time*2.6+b.ph)*12*dt;if(b.y<P.y+6){if(!fz&&b.r>4.5)addRipple(b.x,18,0);b.y=H-18*P.s;b.x=rnd(20,W-20);b.r=rnd(3,7.5)}}}
+ /* dynamic swaying kelp */
+ const kn=Math.round(W/90);while(M.kelp.length<kn)M.kelp.push({b:0,v:0});if(M.kelp.length>kn)M.kelp.length=kn;
+ for(let i=0;i<kn;i++){const k=M.kelp[i],kx=(i+.5+.3*Math.sin(i*7))*W/kn;for(const f of M.fish)if(f.st==='swim'&&f.y>H-110*P.s&&Math.abs(f.x-kx)<46*P.s)k.v+=f.dir*18*dt;k.v+=(-k.b*16-k.v*4.5)*dt;k.b=clamp(k.b+k.v*dt,-24,24)}
+ /* occasional leaping background minnow in open water */
+ if(!calm&&!fz){if(M.minnow){const m=M.minnow;m.x+=m.vx*dt;m.y+=m.vy*dt;m.vy+=380*dt;if(m.y>P.y+8){addRipple(m.x,32,3);puff(m.x,P.y,6,'#bfe0f0');M.minnow=null}}
+  else if((M.minnowT-=dt)<0){M.minnowT=rnd(7,14);const mx=rnd(P.w+80*P.s,Math.max(P.w+100*P.s,W-80*P.s)),dir=Math.random()<.5?1:-1;M.minnow={x:mx,y:P.y+4,vx:dir*rnd(65,105),vy:-rnd(145,195),col:pick(FISHC)};addRipple(mx,28,3);puff(mx,P.y,5,'#bfe0f0')}}else M.minnow=null;
+ if(!M.hook){const[x,y]=restHook();M.hook={x,y,ex:x,path:[],v:0,then:null,junk:null}}
+ if(M.lay!==W+'x'+H){if(M.lay){const[x,y]=restHook();if(!M.busy)Object.assign(M.hook,{x,y,ex:x,path:[],then:null})}M.lay=W+'x'+H;rehome()}
  visitors(dt);if(ex&&ex.lay!==W+'x'+H){ex.lay=W+'x'+H;place()}
  const rain=w==='rain',want=Math.round({snow:90,blizzard:230,rain:130,freeze:16,sun:0}[w]*clamp(W*H/7e5,.5,1.5)*(calm?.5:1));while(flakes.length<want)flakes.push({x:rnd(0,W),y:rnd(-P.y,P.y),v:rnd(45,115),r:rnd(1.2,3.6),p:rnd(0,TAU),d:rain});if(flakes.length>want)flakes.splice(0,Math.ceil((flakes.length-want)*Math.min(1,dt*3)));
- for(const f of flakes){f.y+=(f.d?620+f.v*2:f.v*(w==='blizzard'?2.4:1))*dt;f.x+=(gust+(f.d?0:Math.sin(time+f.p)*14))*dt;if(f.x<-5)f.x+=W+10;if(f.x>W+5)f.x-=W+10;if(f.y>P.y){if(f.d&&!iced()&&Math.random()<.3)puff(f.x,P.y,1,'#bfe0f0');f.y=-9;f.x=rnd(0,W);f.d=rain}}
+ for(const f of flakes){f.y+=(f.d?620+f.v*2:f.v*(w==='blizzard'?2.4:1))*dt;f.x+=(gust+(f.d?0:Math.sin(time+f.p)*14))*dt;if(f.x<-5)f.x+=W+10;if(f.x>W+5)f.x-=W+10;if(f.y>P.y){if(f.d&&!fz&&Math.random()<.3){puff(f.x,P.y,1,'#bfe0f0');if(Math.random()<.25)addRipple(f.x,22,0)}f.y=-9;f.x=rnd(0,W);f.d=rain}}
  for(const f of floats)f.a+=dt;floats=floats.filter(f=>f.a<f.life);for(const p of bits){p.t-=dt;p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}bits=bits.filter(p=>p.t>0);
  M.hop=Math.max(0,M.hop-dt*1.8);
- const h=M.hook;if(h.path.length){let go=h.v*dt;while(go>0&&h.path.length){const[x,y]=h.path[0],d=Math.hypot(x-h.x,y-h.y),y0=h.y;if(d<=go){h.x=x;h.y=y;h.path.shift();go-=d}else{h.x+=(x-h.x)/d*go;h.y+=(y-h.y)/d*go;go=0}if((y0-P.y)*(h.y-P.y)<0){puff(h.x,P.y,10,'#bfe0f0');tone(300,0,.15,.07,120)}}if(!h.path.length){const t=h.then;h.then=null;t?.()}}
- else if(!M.busy&&!h.junk){const[x,y]=restHook();h.x+=(x-h.x)*Math.min(1,dt*6);h.y+=(y+wave(x)-h.y)*Math.min(1,dt*6)}
+ const h=M.hook;if(h.path.length){let go=h.v*dt;while(go>0&&h.path.length){const[x,y]=h.path[0],d=Math.hypot(x-h.x,y-h.y),y0=h.y;if(d<=go){h.x=x;h.y=y;h.path.shift();go-=d}else{h.x+=(x-h.x)/d*go;h.y+=(y-h.y)/d*go;go=0}if((y0-P.y)*(h.y-P.y)<0){puff(h.x,P.y,10,'#bfe0f0');addRipple(h.x,44,6);tone(300,0,.15,.07,120)}}if(!h.path.length){const t=h.then;h.then=null;t?.()}}
+ else if(!M.busy&&!h.junk){const[x,y]=restHook();h.ex=x;h.x+=(x-h.x)*Math.min(1,dt*6);h.y+=(y+wave(x)-h.y)*Math.min(1,dt*6)}
  for(const f of [...M.fish]){
   if(f.st==='swim'){f.hr=f.r;if(!f.still){const q=time-f.shy<.8,tx=f.hx+(calm?0:Math.sin(time*f.sp+f.ph)*f.amp),ty=f.hy+(calm?0:Math.sin(time*1.1+f.ph)*5),dx=(tx-f.x)*Math.min(1,dt*(q?5:2.4));f.x+=dx;f.y+=(ty-f.y)*Math.min(1,dt*2.4);if(Math.abs(dx)>dt*9)f.dir=dx>0?1:-1}}
   else if(f.st==='hook'){f.x=h.x;f.y=h.y+f.r*.55}
@@ -1071,15 +1118,28 @@ function drawLake(){const P=pier(),s=P.s,y0=P.y,fz=iced(),N=set.sky===3,[a,b]=WA
  let q=c.createLinearGradient(0,y0,0,H);q.addColorStop(0,mix(a,'#5a7684',dim));q.addColorStop(1,mix(b,'#22404f',dim));c.fillStyle=q;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+12;x+=12)c.lineTo(x,y0+wave(x));c.lineTo(W+12,H);c.fill();
  if(!N&&!dim){c.fillStyle='#ffffff14';for(let i=0;i<4;i++){const x=W*(.2+i*.23)+(calm?0:Math.sin(time*.3+i)*20);c.beginPath();c.moveTo(x,y0+4);c.lineTo(x+46*s,y0+4);c.lineTo(x-30*s,H);c.lineTo(x-130*s,H);c.fill()}}
  c.fillStyle=mix(mix('#d9c79a',b,.45),'#0c2a40',N?.4:0);c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+20;x+=20)c.lineTo(x,H-(20+8*Math.sin(x*.011+2)+4*Math.sin(x*.03))*s);c.lineTo(W+20,H);c.fill();
- c.lineCap='round';for(let i=0,n=Math.round(W/90);i<n;i++){const x=(i+.5+.3*Math.sin(i*7))*W/n,l=(34+26*Math.abs(Math.sin(i*3.7)))*s,k=calm?4:Math.sin(time*.9+i)*9;c.strokeStyle=mix(i%2?'#3f9a68':'#2f7d6a',b,.35);c.lineWidth=6*s;c.beginPath();c.moveTo(x,H-14*s);c.quadraticCurveTo(x-k,H-14*s-l*.5,x+k,H-14*s-l);c.moveTo(x+10*s,H-14*s);c.quadraticCurveTo(x+10*s+k,H-14*s-l*.35,x+10*s-k*.6,H-14*s-l*.65);c.stroke()}
- if(!calm){c.strokeStyle='#ffffff50';c.lineWidth=1.500;for(let i=0;i<9;i++){const u=(time*(.06+i%3*.02)+i*.37)%1;c.beginPath();c.arc(W*((i*.137+.08)%1)+Math.sin(u*14+i)*6,H-20-(H-y0-34)*u,2+i%4,0,TAU);c.stroke()}}
+ c.lineCap='round';for(let i=0,n=Math.round(W/90);i<n;i++){const x=(i+.5+.3*Math.sin(i*7))*W/n,l=(34+26*Math.abs(Math.sin(i*3.7)))*s,kb=M.kelp[i]?.b||0,k=(calm?4:Math.sin(time*.9+i)*9)+kb;c.strokeStyle=mix(i%2?'#3f9a68':'#2f7d6a',b,.35);c.lineWidth=6*s;c.beginPath();c.moveTo(x,H-14*s);c.quadraticCurveTo(x-k*.6,H-14*s-l*.5,x+k,H-14*s-l);c.moveTo(x+10*s,H-14*s);c.quadraticCurveTo(x+10*s+k*.7,H-14*s-l*.35,x+10*s-k*.5,H-14*s-l*.65);c.stroke()}
+ if(!calm){for(const b_ of M.bubbles){c.strokeStyle='#ffffff78';c.lineWidth=1.5;c.beginPath();c.arc(b_.x,b_.y,b_.r,0,TAU);c.stroke();c.fillStyle='#ffffff90';ell(b_.x-b_.r*.32,b_.y-b_.r*.32,b_.r*.28,b_.r*.28)}}
  /* posts stand behind the fish */c.fillStyle='#5f4031';for(const k of[.16,.55,.9]){c.fillRect(P.w*k-6*s,y0-4*s,12*s,Math.min(H-y0,120*s))}
  const h=M.hook,air=M.fish.filter(f=>f.st==='air'||f.st==='slot'||f.y<y0),deepF=M.fish.filter(f=>!air.includes(f));deepF.forEach(drawFish);
- if(fz){const t=16*s,hx=P.tip.x,hw=(M.hole>=3?34:0)*s;c.fillStyle='#d9f1fbf2';c.fillRect(0,y0-4,hw?hx-hw:W,t);if(hw)c.fillRect(hx+hw,y0-4,W,t);c.fillStyle='#ffffff';c.fillRect(0,y0-7*s,hw?hx-hw:W,6*s);if(hw){c.fillRect(hx+hw,y0-7*s,W,6*s);c.fillStyle='#ffffffcc';ell(hx-hw,y0-5*s,10*s,6*s);ell(hx+hw,y0-5*s,10*s,6*s)}
-  c.strokeStyle='#8cc4de';c.lineWidth=2;c.beginPath();for(let x=P.w+130*s,i=0;x<W;x+=74*s,i++){c.moveTo(x,y0+3);c.lineTo(x+13*s,y0+(i%2?9:7)*s)}c.stroke();
-  if(M.hole<3){const z=calm?1:1+.12*Math.sin(time*(time-M.nag<3?10:4));c.strokeStyle='#ff8a3c';c.lineWidth=4*s;c.setLineDash([8*s,8*s]);c.beginPath();c.ellipse(hx,y0,34*s*z,15*s*z,0,0,TAU);c.stroke();c.setLineDash([]);c.strokeStyle='#4a90b4';c.lineWidth=2.5*s;c.beginPath();for(let i=0;i<M.hole*3;i++){const g=i*TAU/6+.4;c.moveTo(hx,y0);c.lineTo(hx+Math.cos(g)*26*s,y0+Math.sin(g)*10*s)}c.stroke()}}
+ if(fz){const t=16*s,oh=openHoles().map(q=>({x:holeX(q),r:q.r||34*s})).sort((a,b)=>a.x-b.x);
+  /* segmented ice sheet across all open holes */
+  const segs=[];let cur=0;for(const q of oh){const l=Math.max(cur,q.x-q.r);if(l>cur)segs.push([cur,l]);cur=Math.max(cur,q.x+q.r)}if(cur<W)segs.push([cur,W]);
+  for(const[x1,x2]of segs){c.fillStyle='#d9f1fbf2';c.fillRect(x1,y0-4,x2-x1,t);c.fillStyle='#ffffff';c.fillRect(x1,y0-7*s,x2-x1,6*s)}
+  for(const q of oh){c.fillStyle='#ffffffcc';ell(q.x-q.r,y0-5*s,10*s,6*s);ell(q.x+q.r,y0-5*s,10*s,6*s);c.strokeStyle='#ffffff70';c.lineWidth=2;c.beginPath();c.ellipse(q.x,y0+1,q.r*.82,5*s,0,0,TAU);c.stroke()}
+  c.strokeStyle='#8cc4de';c.lineWidth=2;c.beginPath();for(let x=P.w+90*s,i=0;x<W;x+=74*s,i++){if(!oh.some(q=>Math.abs(x-q.x)<q.r+12*s)){c.moveTo(x,y0+3);c.lineTo(x+13*s,y0+(i%2?9:7)*s)}}c.stroke();
+  /* partially cracked holes anywhere on the ice */
+  for(const q of M.holes)if(q.hits<3){const hx=holeX(q),z=calm?1:1+.08*Math.sin(time*7);c.strokeStyle='#ff8a3c';c.lineWidth=3.5*s;c.setLineDash([7*s,7*s]);c.beginPath();c.ellipse(hx,y0,30*s*z,13*s*z,0,0,TAU);c.stroke();c.setLineDash([]);c.strokeStyle='#3f84a8';c.lineWidth=2.5*s;c.beginPath();for(let i=0;i<q.hits*4;i++){const g=i*TAU/8+.35;c.moveTo(hx,y0);c.lineTo(hx+Math.cos(g)*28*s,y0+Math.sin(g)*11*s)}c.stroke()}
+  /* gentle hint near rod when no hole is open yet and none started */
+  if(shutIn()&&!M.holes.length){const hx=P.tip.x,z=calm?1:1+.12*Math.sin(time*(time-M.nag<3?10:4));c.strokeStyle='#ff8a3c';c.lineWidth=4*s;c.setLineDash([8*s,8*s]);c.beginPath();c.ellipse(hx,y0,34*s*z,15*s*z,0,0,TAU);c.stroke();c.setLineDash([])}}
  else{c.strokeStyle='#ffffff90';c.lineWidth=2.5;c.beginPath();for(let x=0;x<=W+12;x+=12)c.lineTo(x,y0+wave(x));c.stroke();if(ice>.05){c.fillStyle='#e6f7ffd0';for(let i=0;i<7;i++){const x=W*(i+.6)/7;ell(x,y0+wave(x),46*s*ice*1.6,5*s)}}
   if(set.w==='rain'&&!calm){c.strokeStyle='#ffffff80';c.lineWidth=1.500;for(let i=0;i<9;i++){const u=(time*1.1+i*.31)%1,x=W*((i*.618+Math.floor(time*1.1+i*.31)*.27)%1);c.globalAlpha=1-u;c.beginPath();c.ellipse(x,y0+3,20*u,5*u,0,0,TAU);c.stroke()}c.globalAlpha=1}}
+ /* expanding ripples on water surface */
+ for(const r of M.ripples){c.save();c.globalAlpha=r.a*.75;c.strokeStyle='#ffffff';c.lineWidth=2;c.beginPath();c.ellipse(r.x,y0+wave(r.x)+2,r.r,Math.max(3,r.r*.22),0,0,TAU);c.stroke();if(r.r>14){c.globalAlpha=r.a*.4;c.beginPath();c.ellipse(r.x,y0+wave(r.x)+2,r.r*.58,Math.max(2,r.r*.13),0,0,TAU);c.stroke()}c.restore()}
+ /* drifting bobbing ice floes */
+ for(const fl of M.floes){const al=clamp(fl.life/3,0,1),fy=y0+wave(fl.x)+(calm?0:Math.sin(time*3+fl.ph)*2);c.save();c.globalAlpha=al;c.translate(fl.x,fy);c.rotate(fl.tilt);c.fillStyle='#bce6f7';c.beginPath();c.roundRect(-fl.w/2,-fl.h*.2,fl.w,fl.h*.9,fl.h*.4);c.fill();c.fillStyle='#ffffff';c.beginPath();c.roundRect(-fl.w*.48,-fl.h*.55,fl.w*.96,fl.h*.65,fl.h*.32);c.fill();c.restore()}
+ /* leaping background minnow */
+ if(M.minnow){const m=M.minnow,ang=Math.atan2(m.vy,m.vx);c.save();c.translate(m.x,m.y);c.rotate(ang);c.fillStyle=m.col;ell(0,0,11*s,5.5*s);tri([[-9*s,0],[-17*s,-5*s],[-17*s,5*s]],m.col);c.fillStyle='#fff';ell(5*s,-1.5*s,1.8*s,1.8*s);c.restore()}
  critter();if(lk.box)drawBox(P.chest,y0+(fz?-10*s:wave(P.chest)),s*(calm?1:1+.04*Math.sin(time*4)));
  /* pier */c.fillStyle='#7a5236';c.fillRect(0,y0-10*s,P.w,14*s);c.fillStyle='#a8774c';c.fillRect(0,y0-15*s,P.w,9*s);c.fillStyle='#fff';c.beginPath();c.roundRect(-9,y0-19*s,P.w*.62,7*s,4*s);c.fill();
  c.save();c.translate(0,-14*s);const g=lk.gems;
@@ -1091,7 +1151,7 @@ function drawLake(){const P=pier(),s=P.s,y0=P.y,fz=iced(),N=set.sky===3,[a,b]=WA
  c.restore();if(M.walk)crocUp(P.x-(P.x+110*s)*M.walk/1.500,y0-14*s,s,{walk:1,bucket:1,dir:-1});else croc({...P,y:y0-14*s});
  if(!M.walk){const x=P.bx,y=y0-15*s;for(let i=0;i<Math.min(lk.bucket,FULL);i++){const u=(i-(Math.min(lk.bucket,FULL)-1)/2)*8*s;c.save();c.translate(x+u,y-30*s);c.rotate(u*.02/s);c.fillStyle=FISHC[i];c.beginPath();c.moveTo(0,4*s);c.lineTo(-7*s,-16*s);c.quadraticCurveTo(0,-9*s,7*s,-16*s);c.fill();c.restore()}
   c.fillStyle='#8ea3ad';c.beginPath();c.moveTo(x-23*s,y-34*s);c.lineTo(x+23*s,y-34*s);c.lineTo(x+17*s,y);c.lineTo(x-17*s,y);c.fill();c.fillStyle='#b7c7cf';c.beginPath();c.roundRect(x-25*s,y-38*s,50*s,7*s,3*s);c.fill()}
- if(h&&!M.walk){c.strokeStyle='#eef7fb';c.lineWidth=1.8;c.beginPath();c.moveTo(P.tip.x,P.tip.y-14*s-(calm?0:Math.sin(M.hop*Math.PI)*12*s)+14*s);if(h.y>y0){c.lineTo(P.tip.x,y0);c.lineTo(h.x,h.y)}else c.lineTo(h.x,h.y);c.stroke();
+ if(h&&!M.walk){const lx=h.ex||P.tip.x;c.strokeStyle='#eef7fb';c.lineWidth=1.8;c.beginPath();c.moveTo(P.tip.x,P.tip.y-14*s-(calm?0:Math.sin(M.hop*Math.PI)*12*s)+14*s);if(h.y>y0){c.lineTo(lx,y0);c.lineTo(h.x,h.y)}else c.lineTo(h.x,h.y);c.stroke();
   const idle=!h.path.length&&!M.busy&&!shutIn();if(idle){c.fillStyle='#fff';ell(h.x,h.y-8*s,7*s,9*s);c.fillStyle='#e4574a';c.beginPath();c.ellipse(h.x,h.y-8*s,7*s,9*s,0,Math.PI,0);c.fill()}
   c.strokeStyle='#dfe9ee';c.lineWidth=2.6;c.beginPath();c.arc(h.x-3*s,h.y+5*s,5*s,-.3,Math.PI*.95);c.stroke();
   if(h.junk!=null){if(h.junk<0){c.strokeStyle='#3f9a68';c.lineWidth=6*s;c.beginPath();for(const k of[-9,0,9]){c.moveTo(h.x,h.y);c.quadraticCurveTo(h.x+k*2,h.y+16*s,h.x+k*s,h.y+34*s)}c.stroke()}else{c.save();c.translate(h.x,h.y+4*s);c.scale(1.5*s,1.5*s);thing(h.junk,0,28);c.restore()}}}
