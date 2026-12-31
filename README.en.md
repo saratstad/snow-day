@@ -35,7 +35,7 @@ The syllables, the voice and the progress are shared with the snow field.
 
 ![Croc's house: a jar of letters, a shelf, a table and three things to get, each with its word](docs/house.png)
 
-Every catch leaves its letters in the bucket. Tap the round button with the little house, and Croc carries the bucket home.
+Every catch leaves its letters in the bucket. Tap the round button with the little house, and Croc carries the bucket home. «Хата Крокодила» in the menu leads there from the snow field too. The walk home is not counted in the daily play time, and a tap skips it.
 
 - **Fill the jar.** Croc pours the letters out. Tap the jar to see which ones are there.
 - **Choose a thing.** It costs exactly the letters of its word: МАК takes М, А and К. Letters that are still missing are shown as dotted outlines.
